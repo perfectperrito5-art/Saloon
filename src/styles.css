@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+
+/* Design tokens. Every colour, font, radius, shadow and motion value the site
+   uses is declared here and documented live at /styleguide. */
+@theme {
+  --font-display: 'Playfair Display', 'Didot', 'Bodoni 72', Georgia, serif;
+  --font-serif: 'Crimson Pro', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+
+  /* Surfaces */
+  --color-paper: #ffffff;
+  --color-cream: #f3ede5;
+  --color-cream-2: #e9e1d6;
+  --color-line: #e7e2db;
+  --color-line-strong: #cfc6ba;
+
+  /* Text */
+  --color-ink: #17120f;
+  --color-ink-2: #2b221c;
+  --color-muted: #5f5750;
+  --color-faint: #9a9189;
+
+  /* Brass. `gold` is the brand colour for rules, frames, icons and display
+     type; `gold-ink` carries small text on light surfaces; `gold-deep` fills
+     buttons with white text; `gold-light` is gold text on the dark bands. */
+  --color-gold: #b08d57;
+  --color-gold-ink: #7d5e35;
+  --color-gold-deep: #8c6a3d;
+  --color-gold-light: #d4b37c;
+  --color-gold-soft: #f4ede2;
+
+  /* Night */
+  --color-night: #16110e;
+  --color-night-2: #241a15;
+  --color-night-3: #34271f;
+  --color-smoke: #e9e1d6;
+
+  /* Status */
+  --color-success: #3f6b4b;
+  --color-danger: #a23b2c;
+  --color-scrim: #0f0b09;
+
+  --text-display: clamp(3.1rem, 1.4rem + 4.9vw, 5.75rem);
+  --text-display--line-height: 1.06;
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* The cut corner on filled buttons, photos and panels. */
+  --notch-sm: 8px;
+  --notch-md: 14px;
+  --notch-lg: 34px;
+
+  --shadow-card: 0 1px 2px rgb(23 18 15 / 0.05), 0 18px 40px -26px rgb(23 18 15 / 0.32);
+  --shadow-float: 0 2px 6px rgb(23 18 15 / 0.1), 0 30px 70px -30px rgb(23 18 15 / 0.5);
+  --shadow-focus: 0 0 0 3px rgb(140 106 61 / 0.3);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+  --duration-drift: 14s;
+
+  --animate-drift: drift var(--duration-drift) ease-in-out infinite alternate;
+  --animate-flicker: flicker 3.2s ease-in-out infinite;
+  --animate-fade-up: fade-up var(--duration-slow) var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-rule: rule-grow 900ms var(--ease-out-soft) both;
+
+  @keyframes drift {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 0.85; }
+    40% { opacity: 1; }
+    55% { opacity: 0.7; }
+    70% { opacity: 0.95; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes rule-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-line);
+  }
+  html {
+    background: var(--color-paper);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-gold-light);
+  }
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  font-variant-numeric: lining-nums;
+}
+
+/* Small tracked capitals above headings, as on the reference. */
+@utility eyebrow {
+  font-family: var(--font-serif);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+}
+
+@utility notch-tl {
+  clip-path: polygon(var(--notch, var(--notch-sm)) 0, 100% 0, 100% 100%, 0 100%, 0 var(--notch, var(--notch-sm)));
+}
+@utility notch-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch, var(--notch-lg))), calc(100% - var(--notch, var(--notch-lg))) 100%, 0 100%);
+}
+@utility notch-tl-br {
+  clip-path: polygon(var(--notch, var(--notch-md)) 0, 100% 0, 100% calc(100% - var(--notch, var(--notch-md))), calc(100% - var(--notch, var(--notch-md))) 100%, 0 100%, 0 var(--notch, var(--notch-md)));
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* An underline that grows from the left on hover, used by text links. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size var(--duration-base) var(--ease-out-soft);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-cream) 0%, var(--color-paper) 50%, var(--color-cream) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Native date/time pickers: keep the indicator in brand colour. */
+input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}

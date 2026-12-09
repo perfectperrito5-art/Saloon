@@ -62,19 +62,19 @@ export function Nav() {
               </li>
             ))}
             <li>
-              <NavLink to="/bookings" className={linkClass}>
-                My bookings{active > 0 && <span className="ml-1.5 inline-flex size-5 items-center justify-center rounded-full bg-gold-deep text-[10px] tracking-normal text-white">{active}</span>}
+              <NavLink to="/my-appointments" className={linkClass}>
+                My Appointments{active > 0 && <span className="ml-1.5 inline-flex size-5 items-center justify-center rounded-full bg-gold-deep text-[10px] tracking-normal text-white">{active}</span>}
               </NavLink>
             </li>
           </ul>
           <span className="hidden xl:block">
-            <ButtonLink to="/reservations" variant="light" size="sm">
-              Reserve
+            <ButtonLink to="/appointments" variant="light" size="sm">
+              Book Appointment
             </ButtonLink>
           </span>
           <Link
-            to="/reservations"
-            aria-label="Reserve a table"
+            to="/appointments"
+            aria-label="Book an appointment"
             className="inline-flex size-11 items-center justify-center border border-smoke/30 text-smoke transition-colors hover:border-gold-light hover:text-gold-light xl:hidden"
           >
             <CalendarCheck className="size-5" />
@@ -93,7 +93,7 @@ function MobileMenu({ open, onClose, bookings }: { open: boolean; onClose: () =>
 function MenuPanel({ onClose, bookings }: { onClose: () => void; bookings: number }) {
   const ref = useRef<HTMLDivElement>(null)
   useFocusTrap(true, ref, onClose)
-  const items = [...NAV, { to: '/reservations', label: 'Reserve a table' }, { to: '/bookings', label: bookings ? `My bookings (${bookings})` : 'My bookings' }]
+  const items = [...NAV, { to: '/appointments', label: 'Book Appointment' }, { to: '/my-appointments', label: bookings ? `My Appointments (${bookings})` : 'My Appointments' }]
   return (
     <motion.div
       ref={ref}

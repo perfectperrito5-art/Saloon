@@ -509,9 +509,9 @@ export const NOT_FOUND = {
 }
 
 export const NAV = [
-  { to: '/events', label: 'Events' },
-  { to: '/menu', label: 'Menu' },
-  { to: '/private-events', label: 'Private events' },
+  { to: '/services', label: 'Services' },
+  { to: '/offers', label: 'Special Offers' },
+  { to: '/packages', label: 'Bridal & Group Packages' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/visit', label: 'Visit' },
 ]

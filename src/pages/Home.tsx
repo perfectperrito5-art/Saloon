@@ -94,7 +94,6 @@ export function Home() {
                 key={copy.eyebrow}
                 space={SPACES[index]}
                 flip={index % 2 === 1}
-                eyebrow={copy.eyebrow}
                 title={copy.title}
                 summary={copy.summary}
                 ctaLabel=""

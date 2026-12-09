@@ -30,7 +30,7 @@ export function Footer() {
         <div>
           <h2 className="eyebrow text-gold-light">Visit</h2>
           <ul className="mt-5 space-y-0.5">
-            {[...NAV, { to: '/appointments', label: 'Book Appointment' }, { to: '/my-appointments', label: 'My Appointments' }].map((n) => (
+            {[...NAV, { to: '/appointments', label: 'Book Now' }, { to: '/my-appointments', label: 'My Bookings' }].map((n) => (
               <li key={n.to}>
                 <Link to={n.to} className="link-underline inline-flex min-h-10 min-w-11 items-center text-smoke/85 hover:text-smoke">
                   {n.label}

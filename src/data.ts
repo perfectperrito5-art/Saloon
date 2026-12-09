@@ -467,13 +467,11 @@ export const HOME = {
   experienceTitle: 'A Space Designed Around You',
   experience: [
     {
-      eyebrow: 'A Warm Welcome',
-      title: 'Feel at ease from the moment you arrive.',
+      title: 'A Warm Welcome',
       summary: 'A welcoming atmosphere where comfort, care and thoughtful details make every visit feel personal.',
     },
     {
-      eyebrow: 'Your Moment of Beauty',
-      title: 'A little time, entirely for yourself.',
+      title: 'Your Moment of Beauty',
       summary: 'A considered space for creativity and personal style, where our team helps bring your desired look to life.',
     },
   ],

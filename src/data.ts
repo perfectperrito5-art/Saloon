@@ -2,7 +2,7 @@
 // Edit here first; the pages and the Worker both read it.
 
 export const SITE = {
-  name: 'Velvet Hour',
+  name: 'PERFECT SALON',
   role: 'Cocktail bar & lounge',
   tagline: 'Cocktails, live music and late nights by the river.',
   address: ['14 Lantern Row', 'Riverside Quarter'],
@@ -510,8 +510,8 @@ export const NOT_FOUND = {
 
 export const NAV = [
   { to: '/services', label: 'Services' },
-  { to: '/offers', label: 'Special Offers' },
-  { to: '/packages', label: 'Bridal & Group Packages' },
+  { to: '/offers', label: 'Offers' },
+  { to: '/packages', label: 'Packages' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/visit', label: 'Visit' },
 ]

@@ -35,7 +35,7 @@ export function SpaceFeature({
         <FramedPhoto photo={space.photo} frame={flip ? 'bottom-right' : 'top-left'} className={cx('mx-3 sm:mx-5', flip ? 'md:mr-5 md:ml-0' : 'md:mr-0 md:ml-5')} />
       </Reveal>
       <Reveal delay={0.1} className="flex flex-col items-center text-center">
-        <Eyebrow>{eyebrow ?? space.kind}</Eyebrow>
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h3 className="mt-5 max-w-xl font-display text-[2.4rem] leading-tight text-ink lg:text-[3.2rem]">
           {title ?? space.name}
         </h3>

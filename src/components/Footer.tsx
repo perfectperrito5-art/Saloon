@@ -28,7 +28,7 @@ export function Footer() {
           </address>
         </div>
         <div>
-          <h2 className="eyebrow text-gold-light">Visit</h2>
+          <h2 className="eyebrow text-gold-light">Explore</h2>
           <ul className="mt-5 space-y-0.5">
             {[...NAV, { to: '/appointments', label: 'Book Now' }, { to: '/my-appointments', label: 'My Bookings' }].map((n) => (
               <li key={n.to}>
@@ -55,7 +55,7 @@ export function Footer() {
       <div className="border-t border-smoke/10">
         <div className="container-page flex flex-col gap-2 py-6 text-[15px] text-smoke/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {SITE.name}. Please drink responsibly.
+            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href={SITE.instagram} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 items-center hover:text-smoke">

@@ -2,9 +2,9 @@
 // Edit here first; the pages and the Worker both read it.
 
 export const SITE = {
-  name: 'PERFECT SALON',
-  role: 'Cocktail bar & lounge',
-  tagline: 'Cocktails, live music and late nights by the river.',
+  name: 'PERFECT',
+  role: 'Beauty, Perfected',
+  tagline: 'Discover a space where beauty meets elegance.',
   address: ['14 Lantern Row', 'Riverside Quarter'],
   phone: '+1 555 014 2290',
   phoneHref: 'tel:+15550142290',
@@ -452,13 +452,13 @@ export const ABOUT = {
 }
 
 export const HOME = {
-  eyebrow: 'Events',
-  title: ['Every Night', 'Sparkles at Velvet Hour'],
-  intro: 'Velvet Hour nights glow with music and good company. Join us for live sets, DJ nights and tastings, and let every evening end a little later than planned.',
-  lineupEyebrow: 'Events',
-  lineupTitle: 'Our Events Lineup',
-  spacesEyebrow: 'Event spaces',
-  spacesTitle: 'Private and Special events',
+  eyebrow: 'Welcome',
+  title: ['Beauty', 'Perfected.'],
+  intro: 'Discover a space where beauty meets elegance. From everyday styling to special occasions, every detail is shaped around you.',
+  lineupEyebrow: 'Our Services',
+  lineupTitle: 'The Art of Looking Your Best',
+  spacesEyebrow: 'The Perfect Expeience',
+  spacesTitle: 'A Space Designed Around You',
 }
 
 export const EVENTS_PAGE = {

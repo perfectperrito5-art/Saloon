@@ -272,28 +272,28 @@ export type Space = {
 
 export const SPACES: Space[] = [
   {
-    slug: 'riverside-garden',
-    name: 'Riverside Garden',
+    slug: 'warm-welcome',
+    name: 'A Warm Welcome',
     kind: 'Outdoor',
     photo: 'garden',
     summary:
-      'A walled garden on the water, with festoon lights, olive trees and heaters for cool nights. Made for summer parties and long golden hours.',
+      'A welcoming atmosphere where comfort, care and elegance come together. From the moment you arrive, your experience matters.',
     seated: 60,
     standing: 120,
     minimumSpend: 2500,
-    features: ['Own garden bar', 'Heaters and canopy', 'Sound system for a DJ', 'Step-free access'],
+    features: ['Own garden bar', 'Heaters and canopy', 'Wifi access', 'Step-free access'],
   },
   {
-    slug: 'atrium-backbar',
-    name: 'Atrium Backbar',
-    kind: 'Food',
+    slug: 'moment-of-beauty',
+    name: 'Your Moment of Beauty',
+    kind: 'Indoor',
     photo: 'ballroom',
     summary:
-      'Our grand room under the glass roof: chandeliers, a private backbar and space for long tables or rounds. Built for dinners, launches and weddings.',
+      'A space dedicated to your personal style, where attention to detail and thoughtful care help bring your desired look to life.',
     seated: 90,
     standing: 180,
     minimumSpend: 4000,
-    features: ['Private backbar and bartenders', 'Chef’s set menus', 'Stage and projector', 'Cloakroom'],
+    features: ['Free bites', 'Hair dryers', 'Wifi access', 'TV'],
   },
   {
     slug: 'velvet-room',

@@ -48,6 +48,14 @@ function Pages() {
       >
         <Routes location={location}>
           <Route index element={<Home />} />
+          {/* New salon routes; legacy paths remain available while page content is converted. */}
+          <Route path="offers" element={<Events />} />
+          <Route path="offers/:slug" element={<EventDetail />} />
+          <Route path="services" element={<MenuPage />} />
+          <Route path="packages" element={<PrivateEvents />} />
+          <Route path="appointments" element={<Reservations />} />
+          <Route path="my-appointments" element={<Bookings />} />
+          {/* Legacy aliases keep existing in-page links and bookmarks working. */}
           <Route path="events" element={<Events />} />
           <Route path="events/:slug" element={<EventDetail />} />
           <Route path="menu" element={<MenuPage />} />

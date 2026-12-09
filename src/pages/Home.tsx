@@ -2,7 +2,7 @@ import { CalendarDays, GlassWater, Music2, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSearchParams } from 'react-router'
 
-import { Badge, Chip } from '../components/Badge'
+import { Chip } from '../components/Badge'
 import { Button, ButtonLink } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
 import { FramedPhoto } from '../components/Photo'

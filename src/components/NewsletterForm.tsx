@@ -32,7 +32,7 @@ export function NewsletterForm({ className }: { className?: string }) {
   return (
     <form onSubmit={submit} noValidate className={cx('w-full', className)}>
       <label htmlFor="newsletter-email" className="eyebrow text-gold-light">
-        Beauty notes from PERFECT
+        The lineup, monthly
       </label>
       <div className="mt-4 flex border-b border-smoke/40 focus-within:border-gold-light">
         <input

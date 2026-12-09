@@ -2,9 +2,9 @@
 // Edit here first; the pages and the Worker both read it.
 
 export const SITE = {
-  name: 'PERFECT',
-  role: 'Salon & beauty studio',
-  tagline: 'A space where beauty, confidence and personal style come together.',
+  name: 'PERFECT SALON',
+  role: 'Cocktail bar & lounge',
+  tagline: 'Cocktails, live music and late nights by the river.',
   address: ['14 Lantern Row', 'Riverside Quarter'],
   phone: '+1 555 014 2290',
   phoneHref: 'tel:+15550142290',
@@ -452,29 +452,13 @@ export const ABOUT = {
 }
 
 export const HOME = {
-  eyebrow: 'THE ART OF BEAUTY',
-  title: ['Beauty,', 'Perfected.'],
-  intro: 'Discover a space where beauty meets elegance. From everyday styling to special occasions, every detail is shaped around you.',
-  servicesEyebrow: 'OUR SERVICES',
-  servicesTitle: 'The Art of Looking Your Best',
-  services: [
-    { name: 'Hair', summary: 'Haircuts, styling and braiding.' },
-    { name: 'Nails', summary: 'Manicure, pedicure and nail art.' },
-    { name: 'Beauty', summary: 'Makeup and skincare.' },
-    { name: 'Special Occasions', summary: 'Bridal styling and event looks.' },
-  ],
-  experienceEyebrow: 'THE PERFECT EXPERIENCE',
-  experienceTitle: 'A Space Designed Around You',
-  experience: [
-    {
-      title: 'A Warm Welcome',
-      summary: 'A welcoming atmosphere where comfort, care and thoughtful details make every visit feel personal.',
-    },
-    {
-      title: 'Your Moment of Beauty',
-      summary: 'A considered space for creativity and personal style, where our team helps bring your desired look to life.',
-    },
-  ],
+  eyebrow: 'Events',
+  title: ['Every Night', 'Sparkles at Velvet Hour'],
+  intro: 'Velvet Hour nights glow with music and good company. Join us for live sets, DJ nights and tastings, and let every evening end a little later than planned.',
+  lineupEyebrow: 'Events',
+  lineupTitle: 'Our Events Lineup',
+  spacesEyebrow: 'Event spaces',
+  spacesTitle: 'Private and Special events',
 }
 
 export const EVENTS_PAGE = {

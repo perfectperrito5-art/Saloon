@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { MenuItem, PhotoKey } from '../data'
 
 /**
@@ -8,6 +8,7 @@ import type { MenuItem, PhotoKey } from '../data'
  */
 export function useStickyMenuPhoto(items: MenuItem[]) {
   const listRef = useRef<HTMLUListElement>(null)
+  const itemSignature = items.map((item) => `${item.name}:${item.photo}`).join('|')
   const [photo, setPhoto] = useState<PhotoKey>(items[0]?.photo ?? 'coupe')
   const [showHint, setShowHint] = useState(false)
   const lastPointerMove = useRef(0)
@@ -18,7 +19,7 @@ export function useStickyMenuPhoto(items: MenuItem[]) {
 
   useEffect(() => {
     setPhoto(items[0]?.photo ?? 'coupe')
-  }, [items])
+  }, [itemSignature])
 
   useEffect(() => {
     const onPointerMove = (event: PointerEvent) => {
@@ -51,7 +52,7 @@ export function useStickyMenuPhoto(items: MenuItem[]) {
 
     list.querySelectorAll<HTMLElement>('[data-menu-photo]').forEach((row) => observer.observe(row))
     return () => observer.disconnect()
-  }, [items])
+  }, [itemSignature])
 
   useEffect(() => () => {
     if (hintTimer.current) clearTimeout(hintTimer.current)
@@ -70,7 +71,7 @@ export function useStickyMenuPhoto(items: MenuItem[]) {
     }
   }, [])
 
-  const onPointerEnter = useCallback((event: React.PointerEvent<HTMLElement>, nextPhoto: PhotoKey) => {
+  const onPointerEnter = useCallback((event: PointerEvent<HTMLElement>, nextPhoto: PhotoKey) => {
     if (event.pointerType === 'mouse' && Date.now() - lastPointerMove.current < 250) {
       selectFromIntent(nextPhoto)
     } else if (event.pointerType === 'touch') {

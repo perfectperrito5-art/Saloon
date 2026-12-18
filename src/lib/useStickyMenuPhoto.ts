@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
-import type { MenuItem, PhotoKey } from '../data'
+import { PHOTOS, type MenuItem, type PhotoKey } from '../data'
 
 /**
  * Keeps the sticky service image in sync with the item being explored.
  * Scroll position is the default controller; deliberate pointer/focus/tap
  * interaction can temporarily select a row between scroll updates.
  */
-export function useStickyMenuPhoto(items: MenuItem[]) {
+export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
   const listRef = useRef<HTMLUListElement>(null)
-  const itemSignature = items.map((item) => `${item.name}:${item.photo}`).join('|')
-  const [photo, setPhoto] = useState<PhotoKey>(items[0]?.photo ?? 'coupe')
+  const itemSignature = `${fallbackPhoto}|${items.map((item) => `${item.name}:${item.photo}`).join('|')}`
+  const [photo, setPhoto] = useState<PhotoKey>(items[0]?.photo ?? fallbackPhoto)
   const [showHint, setShowHint] = useState(false)
   const lastPointerMove = useRef(0)
   const lastPointer = useRef({ x: 0, y: 0 })
@@ -18,7 +18,7 @@ export function useStickyMenuPhoto(items: MenuItem[]) {
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    setPhoto(items[0]?.photo ?? 'coupe')
+    setPhoto(items[0]?.photo ?? fallbackPhoto)
   }, [itemSignature])
 
   useEffect(() => {
@@ -32,6 +32,13 @@ export function useStickyMenuPhoto(items: MenuItem[]) {
     document.addEventListener('pointermove', onPointerMove, { passive: true })
     return () => document.removeEventListener('pointermove', onPointerMove)
   }, [])
+
+  useEffect(() => {
+    items.forEach((item) => {
+      const image = new Image()
+      image.src = PHOTOS[item.photo].src
+    })
+  }, [itemSignature])
 
   useEffect(() => {
     const list = listRef.current
@@ -62,7 +69,7 @@ export function useStickyMenuPhoto(items: MenuItem[]) {
     setPhoto(nextPhoto)
     const now = Date.now()
     recentSelections.current = [...recentSelections.current.filter((time) => now - time < 1400), now]
-    if (recentSelections.current.length >= 5 && now > hintCooldown.current) {
+    if (recentSelections.current.length >= 4 && now > hintCooldown.current) {
       setShowHint(true)
       hintCooldown.current = now + 8000
       if (hintTimer.current) clearTimeout(hintTimer.current)

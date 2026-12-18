@@ -7,7 +7,8 @@ import { PHOTOS, type MenuItem, type PhotoKey } from '../data'
  * interaction can temporarily select a row between scroll updates.
  */
 export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
-  const listRef = useRef<HTMLUListElement>(null)
+  const [listElement, setListElement] = useState<HTMLUListElement | null>(null)
+  const listRef = useCallback((node: HTMLUListElement | null) => setListElement(node), [])
   const itemSignature = `${fallbackPhoto}|${items.map((item) => `${item.name}:${item.photo}`).join('|')}`
   const [photo, setPhoto] = useState<PhotoKey>(items[0]?.photo ?? fallbackPhoto)
   const photoRef = useRef<PhotoKey>(items[0]?.photo ?? fallbackPhoto)
@@ -44,7 +45,7 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
   }, [itemSignature])
 
   useEffect(() => {
-    const list = listRef.current
+    const list = listElement
     if (!list) return
 
     const visibleRows = new Set<Element>()
@@ -70,7 +71,7 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
 
     list.querySelectorAll<HTMLElement>('[data-menu-photo]').forEach((row) => observer.observe(row))
     return () => observer.disconnect()
-  }, [itemSignature])
+  }, [itemSignature, listElement])
 
   useEffect(() => () => {
     if (hintTimer.current) clearTimeout(hintTimer.current)

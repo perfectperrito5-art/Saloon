@@ -44,10 +44,13 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
     const list = listRef.current
     if (!list) return
 
+    const visibleRows = new Map<Element, IntersectionObserverEntry>()
     const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleRows.set(entry.target, entry)
+        else visibleRows.delete(entry.target)
+      })
+      const visible = [...visibleRows.values()].sort((a, b) => {
           const center = window.innerHeight * 0.43
           return Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - center)
             - Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - center)
@@ -65,8 +68,9 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
     if (hintTimer.current) clearTimeout(hintTimer.current)
   }, [])
 
-  const selectFromIntent = useCallback((nextPhoto: PhotoKey) => {
+  const selectFromIntent = useCallback((nextPhoto: PhotoKey, countForHint = true) => {
     setPhoto(nextPhoto)
+    if (!countForHint) return
     const now = Date.now()
     recentSelections.current = [...recentSelections.current.filter((time) => now - time < 1400), now]
     if (recentSelections.current.length >= 4 && now > hintCooldown.current) {
@@ -80,13 +84,13 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
 
   const onPointerEnter = useCallback((event: PointerEvent<HTMLElement>, nextPhoto: PhotoKey) => {
     if (event.pointerType === 'mouse' && Date.now() - lastPointerMove.current < 250) {
-      selectFromIntent(nextPhoto)
+      selectFromIntent(nextPhoto, true)
     } else if (event.pointerType === 'touch') {
-      selectFromIntent(nextPhoto)
+      selectFromIntent(nextPhoto, false)
     }
   }, [selectFromIntent])
 
-  const onFocus = useCallback((nextPhoto: PhotoKey) => selectFromIntent(nextPhoto), [selectFromIntent])
+  const onFocus = useCallback((nextPhoto: PhotoKey) => selectFromIntent(nextPhoto, false), [selectFromIntent])
 
   return { listRef, photo, showHint, onPointerEnter, onFocus }
 }

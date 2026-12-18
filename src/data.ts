@@ -318,117 +318,75 @@ export const PACKAGES = [
 ]
 
 // ---------------------------------------------------------------------------
-// Salon services.
-// Service photo keys currently reuse template assets; replace these mappings
-// with salon-specific photography before publishing the catalogue.
+// Menu.
 
-export type MenuTag = 'Popular' | 'Recommended' | 'Protective Style' | 'Trending' | 'New'
-export const MENU_TAGS: MenuTag[] = ['Popular', 'Recommended', 'Protective Style', 'Trending', 'New']
+export type MenuTag = 'House favourite' | 'Zero proof' | 'Vegan' | 'Gluten free'
+export const MENU_TAGS: MenuTag[] = ['House favourite', 'Zero proof', 'Vegan', 'Gluten free']
 
-export type MenuItem = {
-  name: string
-  photo: PhotoKey
-  description: string
-  duration: string
-  price: number | null
-  tags: MenuTag[]
-}
-export type MenuType = { id: string; label: string; intro: string; photo: PhotoKey; items: MenuItem[] }
-export type MenuSection = { id: string; label: string; intro: string; photo: PhotoKey; types: MenuType[] }
+export type MenuItem = { name: string; photo: PhotoKey; description: string; price: number; tags: MenuTag[]; abv?: string }
+export type MenuSection = { id: string; label: string; intro: string; photo: PhotoKey; items: MenuItem[] }
 
 export const MENU: MenuSection[] = [
   {
-    id: 'hair',
-    label: 'Hair',
-    intro: "Women's hair services, from everyday styling to protective looks and treatments.",
-    photo: 'hero',
-    types: [
-      {
-        id: 'hair-styling',
-        label: 'Hair Styling',
-        intro: 'Polished everyday looks and styles for special occasions.',
-        photo: 'hero',
-        items: [
-          { name: 'Blow Dry', photo: 'hero', description: 'Hair washed, dried and styled for a smooth, polished finish.', duration: '45–60 min', price: null, tags: [] },
-          { name: 'Silk Press', photo: 'backbar', description: 'Natural hair straightened using heat techniques for a sleek, silky finish.', duration: '1.5–2 hrs', price: null, tags: ['Popular'] },
-          { name: 'Flat Iron Styling', photo: 'velvetRoom', description: 'Hair straightened and finished with a flat iron for a smooth look.', duration: '45–60 min', price: null, tags: [] },
-          { name: 'Curls & Waves', photo: 'shiningSparkle', description: 'Hair styled into defined curls or soft waves.', duration: '45–90 min', price: null, tags: ['Trending'] },
-          { name: 'Updo Styling', photo: 'ballroom', description: 'Hair arranged into an elegant pinned or elevated hairstyle.', duration: '1–1.5 hrs', price: null, tags: ['Recommended'] },
-        ],
-      },
-      {
-        id: 'braiding',
-        label: 'Braiding',
-        intro: 'Classic and contemporary braided styles.',
-        photo: 'disco',
-        items: [
-          { name: 'Knotless Braids', photo: 'disco', description: 'Lightweight individual braids created using a feed-in technique for a natural-looking finish.', duration: '3–6 hrs', price: null, tags: ['Popular', 'Protective Style'] },
-          { name: 'Box Braids', photo: 'vinyl', description: 'Classic individual three-strand braids sectioned into square-shaped parts.', duration: '3–6 hrs', price: null, tags: ['Protective Style'] },
-          { name: 'Cornrows', photo: 'jazz', description: 'Hair braided close to the scalp in straight or patterned rows.', duration: '1–3 hrs', price: null, tags: ['Protective Style'] },
-          { name: 'Ghana Braids', photo: 'shiningSparkle', description: 'Raised feed-in cornrows designed to create fuller, defined patterns.', duration: '1.5–3 hrs', price: null, tags: ['Popular', 'Protective Style'] },
-          { name: 'Feed-in Braids', photo: 'disco', description: 'Braids created by gradually adding hair extensions for a natural-looking hairline.', duration: '1–3 hrs', price: null, tags: ['Protective Style'] },
-        ],
-      },
-      {
-        id: 'natural-hair',
-        label: 'Natural Hair',
-        intro: 'Styles that celebrate natural texture, shape and definition.',
-        photo: 'garden',
-        items: [
-          { name: 'Wash & Go', photo: 'garden', description: 'Natural curls cleansed, conditioned and styled to enhance their natural definition.', duration: '45–90 min', price: null, tags: [] },
-          { name: 'Twist Out', photo: 'candles', description: 'Hair twisted into sections and released to create defined curls and texture.', duration: '1–2 hrs', price: null, tags: ['Popular'] },
-          { name: 'Afro Styling', photo: 'velvetRoom', description: 'Natural hair shaped and styled to achieve a defined, voluminous afro.', duration: '30–60 min', price: null, tags: [] },
-          { name: 'Two-Strand Twists', photo: 'garden', description: 'Natural hair divided into sections and twisted in pairs for a neat protective style.', duration: '1–2 hrs', price: null, tags: ['Protective Style'] },
-        ],
-      },
-      {
-        id: 'hair-treatments',
-        label: 'Hair Treatments',
-        intro: 'Care-focused services to support healthy, manageable hair.',
-        photo: 'candles',
-        items: [
-          { name: 'Deep Conditioning', photo: 'candles', description: 'Intensive conditioning treatment to improve hair softness and manageability.', duration: '30–45 min', price: null, tags: ['Recommended'] },
-          { name: 'Protein Treatment', photo: 'whisky', description: 'Treatment designed to strengthen hair and improve its resilience.', duration: '30–45 min', price: null, tags: [] },
-          { name: 'Scalp Treatment', photo: 'backbar', description: 'Targeted scalp care to cleanse and refresh the scalp.', duration: '30–45 min', price: null, tags: [] },
-          { name: 'Hair Repair Treatment', photo: 'ballroom', description: 'Restorative treatment for dry, damaged or weakened hair.', duration: '45–60 min', price: null, tags: ['Recommended'] },
-        ],
-      },
-      {
-        id: 'extensions-weaves',
-        label: 'Hair Extensions & Weaves',
-        intro: 'Added length and volume, with installation and maintenance options.',
-        photo: 'ballroom',
-        items: [
-          { name: 'Weave Installation', photo: 'ballroom', description: 'Hair extensions installed using a suitable weaving technique.', duration: '2–4 hrs', price: null, tags: [] },
-          { name: 'Wig Installation', photo: 'velvetRoom', description: 'Wig fitted, secured and styled for a natural-looking finish.', duration: '1–2 hrs', price: null, tags: ['Popular'] },
-          { name: 'Hair Extensions', photo: 'shiningSparkle', description: 'Extensions added to enhance hair length, volume or fullness.', duration: '1–3 hrs', price: null, tags: [] },
-          { name: 'Weave Maintenance', photo: 'backbar', description: 'Maintenance and adjustment of an existing weave installation.', duration: '1–2 hrs', price: null, tags: [] },
-        ],
-      },
-      {
-        id: 'hair-colour',
-        label: 'Hair Colour',
-        intro: 'Colour services to refresh, brighten or transform your look.',
-        photo: 'champagne',
-        items: [
-          { name: 'Full Hair Colour', photo: 'champagne', description: 'Hair coloured throughout to achieve a new or refreshed shade.', duration: '1.5–2.5 hrs', price: null, tags: [] },
-          { name: 'Highlights', photo: 'shiningSparkle', description: 'Selected sections of hair lightened to create dimension and contrast.', duration: '2–3 hrs', price: null, tags: ['Trending'] },
-          { name: 'Balayage', photo: 'disco', description: 'Hand-painted colour technique that creates a soft, graduated effect.', duration: '2–4 hrs', price: null, tags: ['Recommended'] },
-          { name: 'Root Touch-up', photo: 'coupe', description: 'Regrowth recoloured to match or refresh the existing hair colour.', duration: '45–90 min', price: null, tags: [] },
-        ],
-      },
-      {
-        id: 'haircuts-trimming',
-        label: 'Haircuts & Trimming',
-        intro: 'Cuts and finishing touches to shape and maintain your style.',
-        photo: 'vinyl',
-        items: [
-          { name: "Women's Haircut", photo: 'vinyl', description: 'Hair cut and shaped to achieve the desired style.', duration: '30–60 min', price: null, tags: [] },
-          { name: 'Hair Trim', photo: 'jazz', description: 'Ends trimmed to maintain hair shape and remove split ends.', duration: '15–30 min', price: null, tags: [] },
-          { name: 'Fringe/Bangs', photo: 'coupe', description: 'Front sections cut and shaped into a fringe.', duration: '15–20 min', price: null, tags: [] },
-          { name: 'Layered Cut', photo: 'velvetRoom', description: 'Hair cut into different lengths to create layers, movement and volume.', duration: '45–60 min', price: null, tags: ['Recommended'] },
-        ],
-      },
+    id: 'signatures',
+    label: 'Signatures',
+    intro: 'Our own drinks, written each season by the bar team.',
+    photo: 'coupe',
+    items: [
+      { name: 'Velvet Hour', photo: 'coupe', description: 'Cognac, black fig, Amontillado, a drop of cacao. Stirred, served on a large cube.', price: 16, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '24%' },
+      { name: 'Lantern Row', photo: 'champagne', description: 'Gin, white peach, chamomile, sparkling wine.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '12%' },
+      { name: 'Midnight Garden', photo: 'negroni', description: 'Mezcal, green chartreuse, cucumber, lime, sea salt.', price: 16, tags: ['Vegan', 'Gluten free'], abv: '18%' },
+      { name: 'Gold Leaf Sour', photo: 'whisky', description: 'Bourbon, honey, lemon, egg white, edible gold.', price: 17, tags: ['House favourite', 'Gluten free'], abv: '16%' },
+      { name: 'Riverside Spritz', photo: 'coupe', description: 'Rhubarb aperitivo, verjus, soda, orange.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '8%' },
+    ],
+  },
+  {
+    id: 'classics',
+    label: 'Classics',
+    intro: 'The drinks that built the bar, made the way they were first written.',
+    photo: 'negroni',
+    items: [
+      { name: 'Negroni', photo: 'negroni', description: 'Gin, Campari, sweet vermouth. Stirred, orange zest.', price: 14, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '26%' },
+      { name: 'Old Fashioned', photo: 'whisky', description: 'Rye, demerara, Angostura and orange bitters.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '32%' },
+      { name: 'Martini', photo: 'coupe', description: 'Gin or vodka, dry vermouth, olive or twist. As cold as we can make it.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '30%' },
+      { name: 'Daiquiri', photo: 'champagne', description: 'White rum, lime, sugar. Nothing else.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '20%' },
+      { name: 'Espresso Martini', photo: 'coupe', description: 'Vodka, coffee liqueur, fresh espresso.', price: 14, tags: ['Vegan', 'Gluten free'], abv: '18%' },
+    ],
+  },
+  {
+    id: 'zero',
+    label: 'Zero proof',
+    intro: 'Made with the same care, the same ice and the same glassware.',
+    photo: 'champagne',
+    items: [
+      { name: 'Quiet Hour', photo: 'champagne', description: 'Non-alcoholic aperitivo, pink grapefruit, tonic.', price: 9, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
+      { name: 'Garden Party', photo: 'garden', description: 'Cucumber, elderflower, lime, soda, mint.', price: 9, tags: ['Zero proof', 'House favourite', 'Vegan', 'Gluten free'] },
+      { name: 'Smoked Cherry', photo: 'negroni', description: 'Cherry, lapsang tea, lemon, a wisp of smoke.', price: 10, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
+    ],
+  },
+  {
+    id: 'wine',
+    label: 'Wine & bubbles',
+    intro: 'A short list from small growers, most by the glass.',
+    photo: 'champagne',
+    items: [
+      { name: 'Crémant de Loire, brut', photo: 'champagne', description: 'Fine bubbles, green apple, brioche.', price: 12, tags: ['Vegan', 'Gluten free'] },
+      { name: 'Grower Champagne, extra brut', photo: 'champagne', description: 'Chalky, lemon, almond. By the glass or bottle.', price: 19, tags: ['House favourite', 'Gluten free'] },
+      { name: 'Albariño', photo: 'champagne', description: 'Salty, peach, bright. From Rías Baixas.', price: 11, tags: ['Vegan', 'Gluten free'] },
+      { name: 'Pinot Noir', photo: 'whisky', description: 'Light, red cherry, a little earth.', price: 13, tags: ['Gluten free'] },
+    ],
+  },
+  {
+    id: 'plates',
+    label: 'Small plates',
+    intro: 'From the kitchen until an hour before close.',
+    photo: 'candles',
+    items: [
+      { name: 'Gildas', photo: 'candles', description: 'Anchovy, olive and guindilla pepper on a stick.', price: 7, tags: ['Gluten free'] },
+      { name: 'Truffle fries', photo: 'candles', description: 'Parmesan, rosemary salt, aioli.', price: 9, tags: ['House favourite'] },
+      { name: 'Burrata', photo: 'garden', description: 'Blood orange, pistachio, basil oil.', price: 14, tags: ['Gluten free'] },
+      { name: 'Crispy mushrooms', photo: 'candles', description: 'Oyster mushrooms, chilli honey, sesame.', price: 11, tags: ['Vegan'] },
+      { name: 'Cheese board', photo: 'whisky', description: 'Three cheeses, quince, crackers.', price: 18, tags: [] },
     ],
   },
 ]
@@ -510,9 +468,9 @@ export const EVENTS_PAGE = {
 }
 
 export const MENU_PAGE = {
-  eyebrow: 'Our Services',
-  title: 'Hair, Styled Your Way',
-  intro: "Explore women's hair services, from braiding and natural styling to treatments, colour and finishing touches.",
+  eyebrow: 'Menu',
+  title: 'Drinks & small plates',
+  intro: 'Seasonal signatures, the classics done properly, zero-proof drinks with the same care, and small plates until an hour before close.',
 }
 
 export const PRIVATE_PAGE = {

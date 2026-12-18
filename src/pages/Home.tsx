@@ -31,7 +31,7 @@ export function Home() {
   const tags = (params.get('tags')?.split(',').filter((t): t is MenuTag => MENU_TAGS.includes(t as MenuTag)) ?? []) as MenuTag[]
   const section = MENU.find((m) => m.id === sectionId)!
   const items = section.items.filter((i) => tags.every((t) => i.tags.includes(t)))
-  const { listRef, photo, showHint, onPointerEnter, onFocus } = useStickyMenuPhoto(items)
+  const { listRef, photo, showHint, onPointerEnter, onFocus } = useStickyMenuPhoto(items, section.photo)
 
   const set = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params)

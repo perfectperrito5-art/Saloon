@@ -5,7 +5,7 @@ import { useSearchParams } from 'react-router'
 import { Chip } from '../components/Badge'
 import { Button, ButtonLink } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
-import { FramedPhoto } from '../components/Photo'
+import { StickyServicePhoto } from '../components/StickyServicePhoto'
 import { PageHero } from '../components/PageHero'
 import { ReservationBand } from '../components/ReservationBand'
 import { Reveal } from '../components/Reveal'
@@ -13,6 +13,7 @@ import { SpaceFeature } from '../components/SpaceFeature'
 import { Tabs, tabPanelProps } from '../components/Tabs'
 import { Eyebrow, SectionHeading } from '../components/Typography'
 import { HOME, MENU, MENU_TAGS, SPACES, type MenuTag } from '../data'
+import { useStickyMenuPhoto } from '../lib/useStickyMenuPhoto'
 import { MenuRow } from './Menu'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -30,6 +31,7 @@ export function Home() {
   const tags = (params.get('tags')?.split(',').filter((t): t is MenuTag => MENU_TAGS.includes(t as MenuTag)) ?? []) as MenuTag[]
   const section = MENU.find((m) => m.id === sectionId)!
   const items = section.items.filter((i) => tags.every((t) => i.tags.includes(t)))
+  const { listRef, photo, showHint, onPointerEnter, onFocus } = useStickyMenuPhoto(items)
 
   const set = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params)
@@ -72,16 +74,16 @@ export function Home() {
             <div {...tabPanelProps('menu', sectionId)} className="mt-12 grid gap-14 focus-visible:outline-offset-8 lg:grid-cols-[24rem_1fr] lg:gap-20">
               <div className="hidden lg:block">
                 <div className="sticky top-28">
-                  <FramedPhoto key={section.photo} photo={section.photo} ratio="aspect-[4/5]" className="ml-5" />
+                  <StickyServicePhoto photo={photo} showHint={showHint} />
                 </div>
               </div>
               <div>
                 <Eyebrow icon={GlassWater}>{section.label}</Eyebrow>
                 <p className="mt-4 max-w-xl text-[1.2rem] text-muted">{section.intro}</p>
                 <AnimatePresence mode="wait">
-                  <motion.ul key={sectionId + tags.join()} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-8">
+                  <motion.ul ref={listRef} key={sectionId + tags.join()} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-8">
                     {items.map((i) => (
-                      <MenuRow key={i.name} item={i} />
+                      <MenuRow key={i.name} item={i} onPointerEnter={onPointerEnter} onFocusExplore={onFocus} />
                     ))}
                   </motion.ul>
                 </AnimatePresence>

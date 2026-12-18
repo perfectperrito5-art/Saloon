@@ -323,7 +323,7 @@ export const PACKAGES = [
 export type MenuTag = 'House favourite' | 'Zero proof' | 'Vegan' | 'Gluten free'
 export const MENU_TAGS: MenuTag[] = ['House favourite', 'Zero proof', 'Vegan', 'Gluten free']
 
-export type MenuItem = { name: string; description: string; price: number; tags: MenuTag[]; abv?: string }
+export type MenuItem = { name: string; photo: PhotoKey; description: string; price: number; tags: MenuTag[]; abv?: string }
 export type MenuSection = { id: string; label: string; intro: string; photo: PhotoKey; items: MenuItem[] }
 
 export const MENU: MenuSection[] = [
@@ -333,11 +333,11 @@ export const MENU: MenuSection[] = [
     intro: 'Our own drinks, written each season by the bar team.',
     photo: 'coupe',
     items: [
-      { name: 'Velvet Hour', description: 'Cognac, black fig, Amontillado, a drop of cacao. Stirred, served on a large cube.', price: 16, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '24%' },
-      { name: 'Lantern Row', description: 'Gin, white peach, chamomile, sparkling wine.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '12%' },
-      { name: 'Midnight Garden', description: 'Mezcal, green chartreuse, cucumber, lime, sea salt.', price: 16, tags: ['Vegan', 'Gluten free'], abv: '18%' },
-      { name: 'Gold Leaf Sour', description: 'Bourbon, honey, lemon, egg white, edible gold.', price: 17, tags: ['House favourite', 'Gluten free'], abv: '16%' },
-      { name: 'Riverside Spritz', description: 'Rhubarb aperitivo, verjus, soda, orange.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '8%' },
+      { name: 'Velvet Hour', photo: 'coupe', description: 'Cognac, black fig, Amontillado, a drop of cacao. Stirred, served on a large cube.', price: 16, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '24%' },
+      { name: 'Lantern Row', photo: 'champagne', description: 'Gin, white peach, chamomile, sparkling wine.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '12%' },
+      { name: 'Midnight Garden', photo: 'negroni', description: 'Mezcal, green chartreuse, cucumber, lime, sea salt.', price: 16, tags: ['Vegan', 'Gluten free'], abv: '18%' },
+      { name: 'Gold Leaf Sour', photo: 'whisky', description: 'Bourbon, honey, lemon, egg white, edible gold.', price: 17, tags: ['House favourite', 'Gluten free'], abv: '16%' },
+      { name: 'Riverside Spritz', photo: 'coupe', description: 'Rhubarb aperitivo, verjus, soda, orange.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '8%' },
     ],
   },
   {
@@ -346,11 +346,11 @@ export const MENU: MenuSection[] = [
     intro: 'The drinks that built the bar, made the way they were first written.',
     photo: 'negroni',
     items: [
-      { name: 'Negroni', description: 'Gin, Campari, sweet vermouth. Stirred, orange zest.', price: 14, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '26%' },
-      { name: 'Old Fashioned', description: 'Rye, demerara, Angostura and orange bitters.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '32%' },
-      { name: 'Martini', description: 'Gin or vodka, dry vermouth, olive or twist. As cold as we can make it.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '30%' },
-      { name: 'Daiquiri', description: 'White rum, lime, sugar. Nothing else.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '20%' },
-      { name: 'Espresso Martini', description: 'Vodka, coffee liqueur, fresh espresso.', price: 14, tags: ['Vegan', 'Gluten free'], abv: '18%' },
+      { name: 'Negroni', photo: 'negroni', description: 'Gin, Campari, sweet vermouth. Stirred, orange zest.', price: 14, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '26%' },
+      { name: 'Old Fashioned', photo: 'whisky', description: 'Rye, demerara, Angostura and orange bitters.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '32%' },
+      { name: 'Martini', photo: 'coupe', description: 'Gin or vodka, dry vermouth, olive or twist. As cold as we can make it.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '30%' },
+      { name: 'Daiquiri', photo: 'champagne', description: 'White rum, lime, sugar. Nothing else.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '20%' },
+      { name: 'Espresso Martini', photo: 'coupe', description: 'Vodka, coffee liqueur, fresh espresso.', price: 14, tags: ['Vegan', 'Gluten free'], abv: '18%' },
     ],
   },
   {
@@ -359,9 +359,9 @@ export const MENU: MenuSection[] = [
     intro: 'Made with the same care, the same ice and the same glassware.',
     photo: 'champagne',
     items: [
-      { name: 'Quiet Hour', description: 'Non-alcoholic aperitivo, pink grapefruit, tonic.', price: 9, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
-      { name: 'Garden Party', description: 'Cucumber, elderflower, lime, soda, mint.', price: 9, tags: ['Zero proof', 'House favourite', 'Vegan', 'Gluten free'] },
-      { name: 'Smoked Cherry', description: 'Cherry, lapsang tea, lemon, a wisp of smoke.', price: 10, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
+      { name: 'Quiet Hour', photo: 'champagne', description: 'Non-alcoholic aperitivo, pink grapefruit, tonic.', price: 9, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
+      { name: 'Garden Party', photo: 'garden', description: 'Cucumber, elderflower, lime, soda, mint.', price: 9, tags: ['Zero proof', 'House favourite', 'Vegan', 'Gluten free'] },
+      { name: 'Smoked Cherry', photo: 'negroni', description: 'Cherry, lapsang tea, lemon, a wisp of smoke.', price: 10, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
     ],
   },
   {
@@ -370,10 +370,10 @@ export const MENU: MenuSection[] = [
     intro: 'A short list from small growers, most by the glass.',
     photo: 'champagne',
     items: [
-      { name: 'Crémant de Loire, brut', description: 'Fine bubbles, green apple, brioche.', price: 12, tags: ['Vegan', 'Gluten free'] },
-      { name: 'Grower Champagne, extra brut', description: 'Chalky, lemon, almond. By the glass or bottle.', price: 19, tags: ['House favourite', 'Gluten free'] },
-      { name: 'Albariño', description: 'Salty, peach, bright. From Rías Baixas.', price: 11, tags: ['Vegan', 'Gluten free'] },
-      { name: 'Pinot Noir', description: 'Light, red cherry, a little earth.', price: 13, tags: ['Gluten free'] },
+      { name: 'Crémant de Loire, brut', photo: 'champagne', description: 'Fine bubbles, green apple, brioche.', price: 12, tags: ['Vegan', 'Gluten free'] },
+      { name: 'Grower Champagne, extra brut', photo: 'champagne', description: 'Chalky, lemon, almond. By the glass or bottle.', price: 19, tags: ['House favourite', 'Gluten free'] },
+      { name: 'Albariño', photo: 'champagne', description: 'Salty, peach, bright. From Rías Baixas.', price: 11, tags: ['Vegan', 'Gluten free'] },
+      { name: 'Pinot Noir', photo: 'whisky', description: 'Light, red cherry, a little earth.', price: 13, tags: ['Gluten free'] },
     ],
   },
   {
@@ -382,11 +382,11 @@ export const MENU: MenuSection[] = [
     intro: 'From the kitchen until an hour before close.',
     photo: 'candles',
     items: [
-      { name: 'Gildas', description: 'Anchovy, olive and guindilla pepper on a stick.', price: 7, tags: ['Gluten free'] },
-      { name: 'Truffle fries', description: 'Parmesan, rosemary salt, aioli.', price: 9, tags: ['House favourite'] },
-      { name: 'Burrata', description: 'Blood orange, pistachio, basil oil.', price: 14, tags: ['Gluten free'] },
-      { name: 'Crispy mushrooms', description: 'Oyster mushrooms, chilli honey, sesame.', price: 11, tags: ['Vegan'] },
-      { name: 'Cheese board', description: 'Three cheeses, quince, crackers.', price: 18, tags: [] },
+      { name: 'Gildas', photo: 'candles', description: 'Anchovy, olive and guindilla pepper on a stick.', price: 7, tags: ['Gluten free'] },
+      { name: 'Truffle fries', photo: 'candles', description: 'Parmesan, rosemary salt, aioli.', price: 9, tags: ['House favourite'] },
+      { name: 'Burrata', photo: 'garden', description: 'Blood orange, pistachio, basil oil.', price: 14, tags: ['Gluten free'] },
+      { name: 'Crispy mushrooms', photo: 'candles', description: 'Oyster mushrooms, chilli honey, sesame.', price: 11, tags: ['Vegan'] },
+      { name: 'Cheese board', photo: 'whisky', description: 'Three cheeses, quince, crackers.', price: 18, tags: [] },
     ],
   },
 ]

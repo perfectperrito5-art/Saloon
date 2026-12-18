@@ -44,18 +44,20 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
     const list = listRef.current
     if (!list) return
 
-    const visibleRows = new Map<Element, IntersectionObserverEntry>()
+    const visibleRows = new Set<Element>()
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) visibleRows.set(entry.target, entry)
+        if (entry.isIntersecting) visibleRows.add(entry.target)
         else visibleRows.delete(entry.target)
       })
-      const visible = [...visibleRows.values()].sort((a, b) => {
-          const center = window.innerHeight * 0.43
-          return Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - center)
-            - Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - center)
-        })
-      const active = visible[0]?.target as HTMLElement | undefined
+      const visible = [...visibleRows].sort((a, b) => {
+        const center = window.innerHeight * 0.43
+        const aRect = a.getBoundingClientRect()
+        const bRect = b.getBoundingClientRect()
+        return Math.abs(aRect.top + aRect.height / 2 - center)
+          - Math.abs(bRect.top + bRect.height / 2 - center)
+      })
+      const active = visible[0] as HTMLElement | undefined
       const nextPhoto = active?.dataset.menuPhoto as PhotoKey | undefined
       if (nextPhoto) setPhoto(nextPhoto)
     }, { root: null, rootMargin: '-30% 0px -45% 0px', threshold: 0 })

@@ -48,51 +48,6 @@ export const PHOTOS = {
   whisky: { src: '/images/whisky.webp', alt: 'Whisky in a crystal tumbler beside a cheese board' },
   champagne: { src: '/images/champagne.webp', alt: 'Champagne poured into a tower of coupes' },
   vinyl: { src: '/images/vinyl.webp', alt: 'A record spinning on the bar turntable' },
-  // Temporary individual menu photography from Unsplash. Replace these with salon-owned images later.
-  // Madeline Liu — https://unsplash.com/photos/espresso-martini-with-foam-and-garnish-on-table-o4JHisnKGRk
-  menuVelvetHour: { src: 'https://images.unsplash.com/photo-1774921676768-d89b18e32c3c?auto=format&fit=crop&w=1400&q=82', alt: 'A dark espresso-style cocktail with a foamy finish' },
-  // Tommaso Ubezio — https://unsplash.com/photos/a-negroni-cocktail-with-an-orange-slice-garnish-qpSoF5XcO9s
-  menuLanternRow: { src: 'https://images.unsplash.com/photo-1752141930096-ac8292d6a15a?auto=format&fit=crop&w=1400&q=82', alt: 'A red cocktail with an orange garnish' },
-  // juan saav — https://unsplash.com/photos/a-dark-cocktail-with-a-dried-orange-slice-and-stirrer-OmDRUN0Lemc
-  menuMidnightGarden: { src: 'https://images.unsplash.com/photo-1773798795857-15c230fd2e43?auto=format&fit=crop&w=1400&q=82', alt: 'A dark cocktail with a dried citrus garnish' },
-  // Ambitious Studio / Rick Barrett — https://unsplash.com/photos/a-martini-sitting-on-top-of-a-marble-counter-NcgBuJvY32Y
-  menuGoldLeafSour: { src: 'https://images.unsplash.com/photo-1638884896143-f1b2501e9a61?auto=format&fit=crop&w=1400&q=82', alt: 'A martini-style cocktail on a marble counter' },
-  // Hybrid Storytellers — https://unsplash.com/photos/a-martini-with-a-lemon-slice-and-bar-tools-FNyHYRKjWw4
-  menuRiversideSpritz: { src: 'https://images.unsplash.com/photo-1770164491578-ed07d040fa0d?auto=format&fit=crop&w=1400&q=82', alt: 'A cocktail with lemon and bar tools' },
-  // Timothé Durand — https://unsplash.com/photos/a-glass-with-a-liquid-in-it-0NG62UfKTu4
-  menuNegroni: { src: 'https://images.unsplash.com/photo-1668431471601-9da38263dc24?auto=format&fit=crop&w=1400&q=82', alt: 'An Italian-style orange cocktail' },
-  // David Valentine — https://unsplash.com/photos/a-black-and-white-photo-of-a-drink-on-a-bar-pHX7ZN2biNk
-  menuOldFashioned: { src: 'https://images.unsplash.com/photo-1725834387320-ef89e9478abd?auto=format&fit=crop&w=1400&q=82', alt: 'A monochrome photograph of an Old Fashioned' },
-  // Stanislav Ivanitskiy — https://unsplash.com/photos/martini-cocktail-VIYPN3KykEU
-  menuMartini: { src: 'https://images.unsplash.com/photo-1575023782549-62ca0d244b39?auto=format&fit=crop&w=1400&q=82', alt: 'A classic martini cocktail' },
-  // Klara Kulikova — https://unsplash.com/photos/clear-cocktail-glass-on-table-CrcW77QOH00
-  menuDaiquiri: { src: 'https://images.unsplash.com/photo-1601673731978-9da3b00d6b54?auto=format&fit=crop&w=1400&q=82', alt: 'A clear cocktail in a glass' },
-  // Kris Tian — https://unsplash.com/photos/espresso-martini-in-stemmed-glass-LZrMhnXR5KU
-  menuEspressoMartini: { src: 'https://images.unsplash.com/photo-1790947167384-550d5f9e2e51?auto=format&fit=crop&w=1400&q=82', alt: 'An espresso martini in a stemmed glass' },
-  // Milan Trninic — https://unsplash.com/photos/cocktail-with-orange-slice-on-bar-counter-R31OwFKbRdE
-  menuQuietHour: { src: 'https://images.unsplash.com/photo-1778104960251-b1d82ac92ee9?auto=format&fit=crop&w=1400&q=82', alt: 'A cocktail with an orange slice on a bar counter' },
-  // Chris Alvar — https://unsplash.com/photos/a-person-pouring-a-drink-into-a-metal-cup-AKoV-c6qyhQ
-  menuGardenParty: { src: 'https://images.unsplash.com/photo-1739156618936-98c98c480b83?auto=format&fit=crop&w=1400&q=82', alt: 'A drink being poured into a metal cup' },
-  // Edward Howell — https://unsplash.com/photos/red-liquid-in-clear-glass-jar-VXIpXxpZ5ms
-  menuSmokedCherry: { src: 'https://images.unsplash.com/photo-1592483648228-b35146a4330c?auto=format&fit=crop&w=1400&q=82', alt: 'A deep red cocktail in a clear glass' },
-  // Karol Chomka — https://unsplash.com/photos/two-glasses-of-champagne-on-a-table-YY-phoTAZjw
-  menuCremant: { src: 'https://images.unsplash.com/photo-1669067166035-7e37abaecec8?auto=format&fit=crop&w=1400&q=82', alt: 'Two glasses of sparkling wine on a table' },
-  // Eugenia Pan'kiv — https://unsplash.com/photos/a-bottle-of-champagne-in-a-glass-TTpBmO6JDqc
-  menuGrowerChampagne: { src: 'https://images.unsplash.com/photo-1667853539601-b9d6efe2d8c2?auto=format&fit=crop&w=1400&q=82', alt: 'A bottle of champagne beside a glass' },
-  // Raúl Mermans García — https://unsplash.com/photos/white-wine-being-poured-into-a-glass-d3jqyWCQqQk
-  menuAlbarino: { src: 'https://images.unsplash.com/photo-1776191707344-851c3fc614ce?auto=format&fit=crop&w=1400&q=82', alt: 'White wine being poured into a glass' },
-  // Sergei Tokarev — https://unsplash.com/photos/two-glasses-of-wine-0-ed27HFpcg
-  menuPinotNoir: { src: 'https://images.unsplash.com/photo-1658386193986-fb1514c66ada?auto=format&fit=crop&w=1400&q=82', alt: 'Two glasses of wine on a table' },
-  // Geoffrey Moffett — https://unsplash.com/photos/olives-bread-and-dips-make-a-delicious-appetizer-pRvbAfPNNNc
-  menuGildas: { src: 'https://images.unsplash.com/photo-1750874695064-f851719d1858?auto=format&fit=crop&w=1400&q=82', alt: 'Olives, bread and dips arranged as an appetizer' },
-  // Vera Cho — https://unsplash.com/photos/french-fries-in-fry-basket-lv7H9OKj_f4
-  menuTruffleFries: { src: 'https://images.unsplash.com/photo-1534938665420-4193effeacc4?auto=format&fit=crop&w=1400&q=82', alt: 'French fries served in a fry basket' },
-  // Felix Ramirez — https://unsplash.com/photos/burrata-cheese-with-cherry-tomatoes-and-basil-Yw6fO5vewuw
-  menuBurrata: { src: 'https://images.unsplash.com/photo-1760023570385-ee484f7076b3?auto=format&fit=crop&w=1400&q=82', alt: 'Burrata with cherry tomatoes and basil' },
-  // tom tang — https://unsplash.com/photos/a-plate-of-stir-fried-mushrooms-and-bamboo-shoots-p63ldT2aqow
-  menuCrispyMushrooms: { src: 'https://images.unsplash.com/photo-1756139700718-b6c3c0d2b616?auto=format&fit=crop&w=1400&q=82', alt: 'A plate of stir-fried mushrooms' },
-  // Fran Taylor — https://unsplash.com/photos/festive-wooden-board-with-assorted-cheese-ham-crackers-and-grapes-OUV0LdW55ec
-  menuCheeseBoard: { src: 'https://images.unsplash.com/photo-1780480643131-f86e5c1facf5?auto=format&fit=crop&w=1400&q=82', alt: 'A wooden board with cheese, ham, crackers and grapes' },
 } satisfies Record<string, Photo>
 
 export type PhotoKey = keyof typeof PHOTOS
@@ -378,11 +333,11 @@ export const MENU: MenuSection[] = [
     intro: 'Our own drinks, written each season by the bar team.',
     photo: 'coupe',
     items: [
-      { name: 'Velvet Hour', photo: 'menuVelvetHour', description: 'Cognac, black fig, Amontillado, a drop of cacao. Stirred, served on a large cube.', price: 16, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '24%' },
-      { name: 'Lantern Row', photo: 'menuLanternRow', description: 'Gin, white peach, chamomile, sparkling wine.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '12%' },
-      { name: 'Midnight Garden', photo: 'menuMidnightGarden', description: 'Mezcal, green chartreuse, cucumber, lime, sea salt.', price: 16, tags: ['Vegan', 'Gluten free'], abv: '18%' },
-      { name: 'Gold Leaf Sour', photo: 'menuGoldLeafSour', description: 'Bourbon, honey, lemon, egg white, edible gold.', price: 17, tags: ['House favourite', 'Gluten free'], abv: '16%' },
-      { name: 'Riverside Spritz', photo: 'menuRiversideSpritz', description: 'Rhubarb aperitivo, verjus, soda, orange.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '8%' },
+      { name: 'Velvet Hour', photo: 'coupe', description: 'Cognac, black fig, Amontillado, a drop of cacao. Stirred, served on a large cube.', price: 16, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '24%' },
+      { name: 'Lantern Row', photo: 'champagne', description: 'Gin, white peach, chamomile, sparkling wine.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '12%' },
+      { name: 'Midnight Garden', photo: 'negroni', description: 'Mezcal, green chartreuse, cucumber, lime, sea salt.', price: 16, tags: ['Vegan', 'Gluten free'], abv: '18%' },
+      { name: 'Gold Leaf Sour', photo: 'whisky', description: 'Bourbon, honey, lemon, egg white, edible gold.', price: 17, tags: ['House favourite', 'Gluten free'], abv: '16%' },
+      { name: 'Riverside Spritz', photo: 'coupe', description: 'Rhubarb aperitivo, verjus, soda, orange.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '8%' },
     ],
   },
   {
@@ -391,11 +346,11 @@ export const MENU: MenuSection[] = [
     intro: 'The drinks that built the bar, made the way they were first written.',
     photo: 'negroni',
     items: [
-      { name: 'Negroni', photo: 'menuNegroni', description: 'Gin, Campari, sweet vermouth. Stirred, orange zest.', price: 14, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '26%' },
-      { name: 'Old Fashioned', photo: 'menuOldFashioned', description: 'Rye, demerara, Angostura and orange bitters.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '32%' },
-      { name: 'Martini', photo: 'menuMartini', description: 'Gin or vodka, dry vermouth, olive or twist. As cold as we can make it.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '30%' },
-      { name: 'Daiquiri', photo: 'menuDaiquiri', description: 'White rum, lime, sugar. Nothing else.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '20%' },
-      { name: 'Espresso Martini', photo: 'menuEspressoMartini', description: 'Vodka, coffee liqueur, fresh espresso.', price: 14, tags: ['Vegan', 'Gluten free'], abv: '18%' },
+      { name: 'Negroni', photo: 'negroni', description: 'Gin, Campari, sweet vermouth. Stirred, orange zest.', price: 14, tags: ['House favourite', 'Vegan', 'Gluten free'], abv: '26%' },
+      { name: 'Old Fashioned', photo: 'whisky', description: 'Rye, demerara, Angostura and orange bitters.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '32%' },
+      { name: 'Martini', photo: 'coupe', description: 'Gin or vodka, dry vermouth, olive or twist. As cold as we can make it.', price: 15, tags: ['Vegan', 'Gluten free'], abv: '30%' },
+      { name: 'Daiquiri', photo: 'champagne', description: 'White rum, lime, sugar. Nothing else.', price: 13, tags: ['Vegan', 'Gluten free'], abv: '20%' },
+      { name: 'Espresso Martini', photo: 'coupe', description: 'Vodka, coffee liqueur, fresh espresso.', price: 14, tags: ['Vegan', 'Gluten free'], abv: '18%' },
     ],
   },
   {
@@ -404,9 +359,9 @@ export const MENU: MenuSection[] = [
     intro: 'Made with the same care, the same ice and the same glassware.',
     photo: 'champagne',
     items: [
-      { name: 'Quiet Hour', photo: 'menuQuietHour', description: 'Non-alcoholic aperitivo, pink grapefruit, tonic.', price: 9, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
-      { name: 'Garden Party', photo: 'menuGardenParty', description: 'Cucumber, elderflower, lime, soda, mint.', price: 9, tags: ['Zero proof', 'House favourite', 'Vegan', 'Gluten free'] },
-      { name: 'Smoked Cherry', photo: 'menuSmokedCherry', description: 'Cherry, lapsang tea, lemon, a wisp of smoke.', price: 10, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
+      { name: 'Quiet Hour', photo: 'champagne', description: 'Non-alcoholic aperitivo, pink grapefruit, tonic.', price: 9, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
+      { name: 'Garden Party', photo: 'garden', description: 'Cucumber, elderflower, lime, soda, mint.', price: 9, tags: ['Zero proof', 'House favourite', 'Vegan', 'Gluten free'] },
+      { name: 'Smoked Cherry', photo: 'negroni', description: 'Cherry, lapsang tea, lemon, a wisp of smoke.', price: 10, tags: ['Zero proof', 'Vegan', 'Gluten free'] },
     ],
   },
   {
@@ -415,10 +370,10 @@ export const MENU: MenuSection[] = [
     intro: 'A short list from small growers, most by the glass.',
     photo: 'champagne',
     items: [
-      { name: 'Crémant de Loire, brut', photo: 'menuCremant', description: 'Fine bubbles, green apple, brioche.', price: 12, tags: ['Vegan', 'Gluten free'] },
-      { name: 'Grower Champagne, extra brut', photo: 'menuGrowerChampagne', description: 'Chalky, lemon, almond. By the glass or bottle.', price: 19, tags: ['House favourite', 'Gluten free'] },
-      { name: 'Albariño', photo: 'menuAlbarino', description: 'Salty, peach, bright. From Rías Baixas.', price: 11, tags: ['Vegan', 'Gluten free'] },
-      { name: 'Pinot Noir', photo: 'menuPinotNoir', description: 'Light, red cherry, a little earth.', price: 13, tags: ['Gluten free'] },
+      { name: 'Crémant de Loire, brut', photo: 'champagne', description: 'Fine bubbles, green apple, brioche.', price: 12, tags: ['Vegan', 'Gluten free'] },
+      { name: 'Grower Champagne, extra brut', photo: 'champagne', description: 'Chalky, lemon, almond. By the glass or bottle.', price: 19, tags: ['House favourite', 'Gluten free'] },
+      { name: 'Albariño', photo: 'champagne', description: 'Salty, peach, bright. From Rías Baixas.', price: 11, tags: ['Vegan', 'Gluten free'] },
+      { name: 'Pinot Noir', photo: 'whisky', description: 'Light, red cherry, a little earth.', price: 13, tags: ['Gluten free'] },
     ],
   },
   {
@@ -427,11 +382,11 @@ export const MENU: MenuSection[] = [
     intro: 'From the kitchen until an hour before close.',
     photo: 'candles',
     items: [
-      { name: 'Gildas', photo: 'menuGildas', description: 'Anchovy, olive and guindilla pepper on a stick.', price: 7, tags: ['Gluten free'] },
-      { name: 'Truffle fries', photo: 'menuTruffleFries', description: 'Parmesan, rosemary salt, aioli.', price: 9, tags: ['House favourite'] },
-      { name: 'Burrata', photo: 'menuBurrata', description: 'Blood orange, pistachio, basil oil.', price: 14, tags: ['Gluten free'] },
-      { name: 'Crispy mushrooms', photo: 'menuCrispyMushrooms', description: 'Oyster mushrooms, chilli honey, sesame.', price: 11, tags: ['Vegan'] },
-      { name: 'Cheese board', photo: 'menuCheeseBoard', description: 'Three cheeses, quince, crackers.', price: 18, tags: [] },
+      { name: 'Gildas', photo: 'candles', description: 'Anchovy, olive and guindilla pepper on a stick.', price: 7, tags: ['Gluten free'] },
+      { name: 'Truffle fries', photo: 'candles', description: 'Parmesan, rosemary salt, aioli.', price: 9, tags: ['House favourite'] },
+      { name: 'Burrata', photo: 'garden', description: 'Blood orange, pistachio, basil oil.', price: 14, tags: ['Gluten free'] },
+      { name: 'Crispy mushrooms', photo: 'candles', description: 'Oyster mushrooms, chilli honey, sesame.', price: 11, tags: ['Vegan'] },
+      { name: 'Cheese board', photo: 'whisky', description: 'Three cheeses, quince, crackers.', price: 18, tags: [] },
     ],
   },
 ]

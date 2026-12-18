@@ -10,6 +10,7 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
   const listRef = useRef<HTMLUListElement>(null)
   const itemSignature = `${fallbackPhoto}|${items.map((item) => `${item.name}:${item.photo}`).join('|')}`
   const [photo, setPhoto] = useState<PhotoKey>(items[0]?.photo ?? fallbackPhoto)
+  const photoRef = useRef<PhotoKey>(items[0]?.photo ?? fallbackPhoto)
   const [showHint, setShowHint] = useState(false)
   const lastPointerMove = useRef(0)
   const lastPointer = useRef({ x: 0, y: 0 })
@@ -18,7 +19,9 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    setPhoto(items[0]?.photo ?? fallbackPhoto)
+    const firstPhoto = items[0]?.photo ?? fallbackPhoto
+    photoRef.current = firstPhoto
+    setPhoto(firstPhoto)
   }, [itemSignature])
 
   useEffect(() => {
@@ -59,7 +62,10 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
       })
       const active = visible[0] as HTMLElement | undefined
       const nextPhoto = active?.dataset.menuPhoto as PhotoKey | undefined
-      if (nextPhoto) setPhoto(nextPhoto)
+      if (nextPhoto && photoRef.current !== nextPhoto) {
+        photoRef.current = nextPhoto
+        setPhoto(nextPhoto)
+      }
     }, { root: null, rootMargin: '-30% 0px -45% 0px', threshold: 0 })
 
     list.querySelectorAll<HTMLElement>('[data-menu-photo]').forEach((row) => observer.observe(row))
@@ -71,6 +77,8 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
   }, [])
 
   const selectFromIntent = useCallback((nextPhoto: PhotoKey, countForHint = true) => {
+    if (photoRef.current === nextPhoto) return
+    photoRef.current = nextPhoto
     setPhoto(nextPhoto)
     if (!countForHint) return
     const now = Date.now()

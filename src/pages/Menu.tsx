@@ -1,4 +1,5 @@
 import { GlassWater, Martini } from 'lucide-react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSearchParams } from 'react-router'
 
@@ -6,11 +7,12 @@ import { Badge, Chip } from '../components/Badge'
 import { Button } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
 import { PageHero } from '../components/PageHero'
-import { FramedPhoto } from '../components/Photo'
 import { ReservationBand } from '../components/ReservationBand'
+import { StickyServicePhoto } from '../components/StickyServicePhoto'
 import { Tabs, tabPanelProps } from '../components/Tabs'
 import { Eyebrow } from '../components/Typography'
-import { MENU, MENU_PAGE, MENU_TAGS, type MenuItem, type MenuTag } from '../data'
+import { MENU, MENU_PAGE, MENU_TAGS, type MenuItem, type MenuTag, type PhotoKey } from '../data'
+import { useStickyMenuPhoto } from '../lib/useStickyMenuPhoto'
 import { formatMoney } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -21,6 +23,7 @@ export function MenuPage() {
   const tags = (params.get('tags')?.split(',').filter((t): t is MenuTag => MENU_TAGS.includes(t as MenuTag)) ?? []) as MenuTag[]
   const section = MENU.find((m) => m.id === sectionId)!
   const items = section.items.filter((i) => tags.every((t) => i.tags.includes(t)))
+  const { listRef, photo, showHint, onPointerEnter, onFocus } = useStickyMenuPhoto(items, section.photo)
 
   const set = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params)
@@ -52,16 +55,16 @@ export function MenuPage() {
           <div {...tabPanelProps('menu', sectionId)} className="mt-12 grid gap-14 focus-visible:outline-offset-8 lg:grid-cols-[24rem_1fr] lg:gap-20">
             <div className="hidden lg:block">
               <div className="sticky top-28">
-                <FramedPhoto key={section.photo} photo={section.photo} ratio="aspect-[4/5]" className="ml-5" />
+                <StickyServicePhoto photo={photo} showHint={showHint} />
               </div>
             </div>
             <div>
               <Eyebrow icon={GlassWater}>{section.label}</Eyebrow>
               <p className="mt-4 max-w-xl text-[1.2rem] text-muted">{section.intro}</p>
               <AnimatePresence mode="wait">
-                <motion.ul key={sectionId + tags.join()} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-8">
+                <motion.ul ref={listRef} key={sectionId + tags.join()} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-8">
                   {items.map((i) => (
-                    <MenuRow key={i.name} item={i} />
+                    <MenuRow key={i.name} item={i} onPointerEnter={onPointerEnter} onFocusExplore={onFocus} />
                   ))}
                 </motion.ul>
               </AnimatePresence>
@@ -88,9 +91,15 @@ export function MenuPage() {
   )
 }
 
-export function MenuRow({ item }: { item: MenuItem }) {
+export function MenuRow({ item, onPointerEnter, onFocusExplore }: { item: MenuItem; onPointerEnter?: (event: ReactPointerEvent<HTMLLIElement>, photo: PhotoKey) => void; onFocusExplore?: (photo: PhotoKey) => void }) {
   return (
-    <li className="border-b border-line py-6">
+    <li
+      data-menu-photo={item.photo}
+      tabIndex={0}
+      onPointerEnter={(event) => onPointerEnter?.(event, item.photo)}
+      onFocus={() => onFocusExplore?.(item.photo)}
+      className="border-b border-line py-6 focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold focus-visible:outline-offset-4"
+    >
       <div className="flex items-baseline gap-4">
         <h3 className="font-display text-[1.45rem] leading-tight">{item.name}</h3>
         <span aria-hidden className="h-px flex-1 translate-y-[-4px] bg-line-strong/70" />

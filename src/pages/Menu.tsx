@@ -1,4 +1,5 @@
 import { GlassWater, Martini } from 'lucide-react'
+import type { PointerEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSearchParams } from 'react-router'
 
@@ -6,13 +7,12 @@ import { Badge, Chip } from '../components/Badge'
 import { Button } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
 import { PageHero } from '../components/PageHero'
-import { StickyServicePhoto } from '../components/StickyServicePhoto'
 import { ReservationBand } from '../components/ReservationBand'
+import { StickyServicePhoto } from '../components/StickyServicePhoto'
 import { Tabs, tabPanelProps } from '../components/Tabs'
 import { Eyebrow } from '../components/Typography'
 import { MENU, MENU_PAGE, MENU_TAGS, type MenuItem, type MenuTag, type PhotoKey } from '../data'
 import { useStickyMenuPhoto } from '../lib/useStickyMenuPhoto'
-import type { PointerEvent } from 'react'
 import { formatMoney } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -23,7 +23,7 @@ export function MenuPage() {
   const tags = (params.get('tags')?.split(',').filter((t): t is MenuTag => MENU_TAGS.includes(t as MenuTag)) ?? []) as MenuTag[]
   const section = MENU.find((m) => m.id === sectionId)!
   const items = section.items.filter((i) => tags.every((t) => i.tags.includes(t)))
-  const { listRef, photo, showHint, onPointerEnter, onFocus } = useStickyMenuPhoto(items)
+  const { listRef, photo, showHint, onPointerEnter, onFocus } = useStickyMenuPhoto(items, section.photo)
 
   const set = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params)

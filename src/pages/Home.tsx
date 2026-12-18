@@ -1,10 +1,8 @@
-import { CalendarDays, GlassWater, Music2, Sparkles } from 'lucide-react'
+import { CalendarDays, Scissors, Music2, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSearchParams } from 'react-router'
 
-import { Chip } from '../components/Badge'
-import { Button, ButtonLink } from '../components/Button'
-import { EmptyState } from '../components/EmptyState'
+import { ButtonLink } from '../components/Button'
 import { StickyServicePhoto } from '../components/StickyServicePhoto'
 import { PageHero } from '../components/PageHero'
 import { ReservationBand } from '../components/ReservationBand'
@@ -12,7 +10,7 @@ import { Reveal } from '../components/Reveal'
 import { SpaceFeature } from '../components/SpaceFeature'
 import { Tabs, tabPanelProps } from '../components/Tabs'
 import { Eyebrow, SectionHeading } from '../components/Typography'
-import { HOME, MENU, MENU_TAGS, SPACES, type MenuTag } from '../data'
+import { HOME, MENU, SPACES } from '../data'
 import { useStickyMenuPhoto } from '../lib/useStickyMenuPhoto'
 import { MenuRow } from './Menu'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -28,19 +26,14 @@ export function Home() {
 
   const [params, setParams] = useSearchParams()
   const sectionId = MENU.some((m) => m.id === params.get('section')) ? params.get('section')! : MENU[0].id
-  const tags = (params.get('tags')?.split(',').filter((t): t is MenuTag => MENU_TAGS.includes(t as MenuTag)) ?? []) as MenuTag[]
   const section = MENU.find((m) => m.id === sectionId)!
-  const items = section.items.filter((i) => tags.every((t) => i.tags.includes(t)))
+  const items = section.types.flatMap((type) => type.items)
   const { listRef, photo, showHint, onPointerEnter, onFocus } = useStickyMenuPhoto(items, section.photo)
 
   const set = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params)
     for (const [k, v] of Object.entries(patch)) v ? next.set(k, v) : next.delete(k)
     setParams(next, { replace: true, preventScrollReset: true })
-  }
-  const toggleTag = (t: MenuTag) => {
-    const next = tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]
-    set({ tags: next.length ? next.join(',') : null })
   }
 
   // Legacy Events state retained for possible restoration:
@@ -62,14 +55,7 @@ export function Home() {
           </Reveal>
 
           <div className="mt-8 lg:mt-10">
-            <Tabs idBase="menu" label="Menu sections" tabs={MENU.map((m) => ({ id: m.id, label: m.label }))} value={sectionId} onChange={(id) => set({ section: id })} />
-            <div role="group" aria-label="Dietary filters" className="mt-6 flex flex-wrap gap-2">
-              {MENU_TAGS.map((t) => (
-                <Chip key={t} active={tags.includes(t)} onClick={() => toggleTag(t)}>
-                  {t}
-                </Chip>
-              ))}
-            </div>
+            <Tabs idBase="menu" label="Service categories" tabs={MENU.map((m) => ({ id: m.id, label: m.label }))} value={sectionId} onChange={(id) => set({ section: id })} />
 
             <div {...tabPanelProps('menu', sectionId)} className="mt-12 grid gap-14 focus-visible:outline-offset-8 lg:grid-cols-[24rem_1fr] lg:gap-20">
               <div className="hidden lg:block">
@@ -78,29 +64,24 @@ export function Home() {
                 </div>
               </div>
               <div>
-                <Eyebrow icon={GlassWater}>{section.label}</Eyebrow>
+                <Eyebrow icon={Scissors}>{section.label}</Eyebrow>
                 <p className="mt-4 max-w-xl text-[1.2rem] text-muted">{section.intro}</p>
                 <AnimatePresence mode="wait">
-                  <motion.ul ref={listRef} key={sectionId + tags.join()} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-8">
-                    {items.map((i) => (
-                      <MenuRow key={i.name} item={i} onPointerEnter={onPointerEnter} onFocusExplore={onFocus} />
+                  <motion.div ref={listRef} key={sectionId} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+                    {section.types.map((type) => (
+                      <section key={type.id} className="mt-10">
+                        <Eyebrow icon={Scissors}>{type.label}</Eyebrow>
+                        <p className="mt-3 max-w-xl text-[1rem] text-muted">{type.intro}</p>
+                        <motion.ul className="mt-5">
+                          {type.items.map((item) => (
+                            <MenuRow key={item.name} item={item} onPointerEnter={onPointerEnter} onFocusExplore={onFocus} />
+                          ))}
+                        </motion.ul>
+                      </section>
                     ))}
-                  </motion.ul>
+                  </motion.div>
                 </AnimatePresence>
-                {items.length === 0 && (
-                  <EmptyState
-                    icon={GlassWater}
-                    title="Nothing in this section"
-                    action={
-                      <Button variant="outline" onClick={() => set({ tags: null })}>
-                        Clear dietary filters
-                      </Button>
-                    }
-                  >
-                    No {section.label.toLowerCase()} are {tags.join(' and ').toLowerCase()}. Ask the bar; we can usually adapt a drink.
-                  </EmptyState>
-                )}
-                <p className="mt-10 text-[15px] text-muted">Tell us about allergies when you order. A discretionary 12.5% service charge is added to tables.</p>
+                <p className="mt-10 text-[15px] text-muted">Service times are estimates and may vary depending on hair length, thickness and the style selected.</p>
               </div>
             </div>
           </div>

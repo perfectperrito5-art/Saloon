@@ -1,5 +1,5 @@
 import { GlassWater, Martini } from 'lucide-react'
-import type { PointerEvent } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSearchParams } from 'react-router'
 
@@ -91,7 +91,7 @@ export function MenuPage() {
   )
 }
 
-export function MenuRow({ item, onPointerEnter, onFocusExplore }: { item: MenuItem; onPointerEnter?: (event: PointerEvent<HTMLLIElement>, photo: PhotoKey) => void; onFocusExplore?: (photo: PhotoKey) => void }) {
+export function MenuRow({ item, onPointerEnter, onFocusExplore }: { item: MenuItem; onPointerEnter?: (event: ReactPointerEvent<HTMLLIElement>, photo: PhotoKey) => void; onFocusExplore?: (photo: PhotoKey) => void }) {
   return (
     <li
       data-menu-photo={item.photo}

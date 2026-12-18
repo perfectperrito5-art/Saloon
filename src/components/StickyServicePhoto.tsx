@@ -1,10 +1,11 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import { PHOTOS, type PhotoKey } from '../data'
 import { cx } from '../lib/cx'
 
 export function StickyServicePhoto({ photo, showHint }: { photo: PhotoKey; showHint: boolean }) {
   const current = PHOTOS[photo]
+  const reduceMotion = useReducedMotion()
 
   return (
     <div className="relative ml-5">
@@ -21,10 +22,10 @@ export function StickyServicePhoto({ photo, showHint }: { photo: PhotoKey; showH
             loading="eager"
             decoding="async"
             draggable={false}
-            initial={{ opacity: 0, scale: 1.025 }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.025 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.99 }}
-            transition={{ opacity: { duration: 0.48, ease: 'easeInOut' }, scale: { duration: 0.65, ease: 'easeOut' } }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+            transition={{ opacity: { duration: reduceMotion ? 0.01 : 0.48, ease: 'easeInOut' }, scale: { duration: reduceMotion ? 0.01 : 0.65, ease: 'easeOut' } }}
             className="absolute inset-0 size-full object-cover"
           />
         </AnimatePresence>
@@ -33,10 +34,10 @@ export function StickyServicePhoto({ photo, showHint }: { photo: PhotoKey; showH
             <motion.p
               role="status"
               aria-live="polite"
-              initial={{ opacity: 0, y: 8 }}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 5 }}
-              transition={{ duration: 0.22 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 5 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.22 }}
               className="absolute bottom-4 left-4 right-4 rounded-sm bg-white/90 px-4 py-3 text-center text-sm text-night shadow-sm backdrop-blur-sm"
             >
               Take a moment to explore each style.

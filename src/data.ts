@@ -319,6 +319,8 @@ export const PACKAGES = [
 
 // ---------------------------------------------------------------------------
 // Salon services.
+// Service photo keys currently reuse template assets; replace these mappings
+// with salon-specific photography before publishing the catalogue.
 
 export type MenuTag = 'Popular' | 'Recommended' | 'Protective Style' | 'Trending' | 'New'
 export const MENU_TAGS: MenuTag[] = ['Popular', 'Recommended', 'Protective Style', 'Trending', 'New']

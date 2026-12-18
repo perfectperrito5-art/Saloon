@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { PHOTOS, type MenuItem, type PhotoKey } from '../data'
 
 /**
@@ -26,7 +26,7 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
   }, [itemSignature])
 
   useEffect(() => {
-    const onPointerMove = (event: PointerEvent) => {
+    const onPointerMove = (event: globalThis.PointerEvent) => {
       const previous = lastPointer.current
       if (Math.abs(event.clientX - previous.x) + Math.abs(event.clientY - previous.y) > 2) {
         lastPointerMove.current = Date.now()
@@ -93,7 +93,7 @@ export function useStickyMenuPhoto(items: MenuItem[], fallbackPhoto: PhotoKey) {
     }
   }, [])
 
-  const onPointerEnter = useCallback((event: PointerEvent<HTMLElement>, nextPhoto: PhotoKey) => {
+  const onPointerEnter = useCallback((event: ReactPointerEvent<HTMLElement>, nextPhoto: PhotoKey) => {
     if (event.pointerType === 'mouse' && Date.now() - lastPointerMove.current < 250) {
       selectFromIntent(nextPhoto, true)
     } else if (event.pointerType === 'touch') {

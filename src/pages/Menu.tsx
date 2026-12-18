@@ -47,12 +47,12 @@ export function MenuPage() {
               <Eyebrow icon={Scissors}>{section.label}</Eyebrow>
               <p className="mt-4 max-w-xl text-[1.2rem] text-muted">{section.intro}</p>
               <AnimatePresence mode="wait">
-                <motion.div key={sectionId} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+                <motion.div ref={listRef} key={sectionId} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
                   {section.types.map((type) => (
                     <section key={type.id} className="mt-10">
                       <Eyebrow icon={Scissors}>{type.label}</Eyebrow>
                       <p className="mt-3 max-w-xl text-[1rem] text-muted">{type.intro}</p>
-                      <motion.ul ref={type.id === section.types[0].id ? listRef : undefined} className="mt-5">
+                      <motion.ul className="mt-5">
                         {type.items.map((item) => (
                           <MenuRow key={item.name} item={item} onPointerEnter={onPointerEnter} onFocusExplore={onFocus} />
                         ))}

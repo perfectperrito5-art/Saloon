@@ -10,7 +10,7 @@ import { Eyebrow } from './Typography'
 export const SPACE_ICONS: Record<string, LucideIcon> = { Outdoor: Trees, Food: UtensilsCrossed, Private: Sofa, Bar: Martini }
 
 /** Framed photo beside a centred title, blurb and Reserve Now, alternating sides. */
-export function SpaceFeature({ space, flip, detail }: { space: Space; flip?: boolean; detail?: boolean }) {
+export function SpaceFeature({ space, flip, detail, actionLabel = 'Reserve Now', actionTo }: { space: Space; flip?: boolean; detail?: boolean; actionLabel?: string; actionTo?: string }) {
   return (
     <div className={cx('grid items-center gap-12 md:grid-cols-2 md:gap-16 lg:gap-24')}>
       <Reveal className={cx(flip && 'md:order-2')}>
@@ -36,8 +36,8 @@ export function SpaceFeature({ space, flip, detail }: { space: Space; flip?: boo
             </div>
           </dl>
         )}
-        <ButtonLink to={`/private-events?space=${space.slug}#enquire`} className="mt-9" size="lg" aria-label={`Reserve ${space.name}`}>
-          Reserve Now
+        <ButtonLink to={actionTo ?? `/private-events?space=${space.slug}#enquire`} className="mt-9" size="lg" aria-label={`${actionLabel === 'Visit Now' ? 'Visit' : 'Reserve'} ${space.name}`}>
+          {actionLabel}
         </ButtonLink>
       </Reveal>
     </div>

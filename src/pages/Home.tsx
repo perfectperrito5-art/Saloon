@@ -33,7 +33,7 @@ export function Home() {
   const category = CATEGORIES.find((item) => item.id === categoryId)!
   const selectedSubCategoryId = category.subCategories.some((item) => item.id === params.get('subCategory'))
     ? params.get('subCategory')
-    : null
+    : category.subCategories[0]?.id ?? null
   const categoryServices = SERVICES.filter((service) => service.categoryId === categoryId)
   const items = categoryServices
     .filter((service) => !selectedSubCategoryId || service.subCategoryIds.includes(selectedSubCategoryId))
@@ -49,7 +49,7 @@ export function Home() {
     set({ category: id, subCategory: null, section: null, tags: null })
   }
   const toggleSubCategory = (id: string) => {
-    set({ subCategory: selectedSubCategoryId === id ? null : id })
+    set({ subCategory: id })
   }
 
   // Legacy Events state retained for possible restoration:
@@ -100,8 +100,8 @@ export function Home() {
                     icon={Scissors}
                     title="No matching services"
                     action={
-                      <Button variant="outline" onClick={() => set({ subCategory: null })}>
-                        Clear filters
+                      <Button variant="outline" onClick={() => set({ subCategory: category.subCategories[0]?.id ?? null })}>
+                        Show first sub-category
                       </Button>
                     }
                   >

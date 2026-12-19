@@ -620,7 +620,6 @@ export const NOT_FOUND = {
 export const NAV = [
   { to: '/services', label: 'Services' },
   { to: '/offers', label: 'Offers' },
-  { to: '/packages', label: 'Packages' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/visit', label: 'Visit' },
 ]

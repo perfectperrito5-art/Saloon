@@ -132,7 +132,7 @@ export function Home() {
           </Reveal>
           <div className="mt-16 flex flex-col gap-24 lg:mt-20 lg:gap-32">
             {SPACES.slice(0, 2).map((space, index) => (
-              <SpaceFeature key={space.slug} space={space} flip={index % 2 === 1} />
+              <SpaceFeature key={space.slug} space={space} flip={index % 2 === 1} actionLabel="Visit Now" actionTo="/visit" />
             ))}
           </div>
         </div>

@@ -12,7 +12,7 @@ import { Reveal } from '../components/Reveal'
 import { SpaceFeature } from '../components/SpaceFeature'
 import { Tabs, tabPanelProps } from '../components/Tabs'
 import { Eyebrow, SectionHeading } from '../components/Typography'
-import { ABOUT, CATEGORIES, FAQ, HOME, SERVICES, SPACES, type MenuTag } from '../data'
+import { CATEGORIES, HOME, HOME_FAQ, HOME_QUESTIONS, SERVICES, SPACES, type MenuTag } from '../data'
 import { useStickyMenuPhoto } from '../lib/useStickyMenuPhoto'
 import { MenuRow } from './Menu'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -141,10 +141,10 @@ export function Home() {
       <section aria-labelledby="about-title" className="border-y border-line bg-[#faf8f5] py-16 lg:py-24">
         <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <Reveal>
-            <SectionHeading id="about-title" eyebrow="Questions" icon={MessageCircle} title={ABOUT.heading} intro={ABOUT.body} size="md" />
+            <SectionHeading id="about-title" eyebrow={HOME_QUESTIONS.eyebrow} icon={MessageCircle} title={HOME_QUESTIONS.heading} size="md" />
           </Reveal>
           <Reveal delay={0.1}>
-            <Accordion items={FAQ} defaultOpen={0} />
+            <Accordion items={HOME_FAQ} defaultOpen={0} />
           </Reveal>
         </div>
       </section>

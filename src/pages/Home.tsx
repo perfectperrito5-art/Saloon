@@ -1,4 +1,4 @@
-import { CalendarDays, GlassWater, Music2, Sparkles } from 'lucide-react'
+import { CalendarDays, Scissors, Music2, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSearchParams } from 'react-router'
 
@@ -27,19 +27,19 @@ export function Home() {
   useDocumentTitle()
 
   const [params, setParams] = useSearchParams()
-  const sectionId = MENU.some((m) => m.id === params.get('section')) ? params.get('section')! : MENU[0].id
-  const tags = (params.get('tags')?.split(',').filter((t): t is MenuTag => MENU_TAGS.includes(t as MenuTag)) ?? []) as MenuTag[]
-  const section = MENU.find((m) => m.id === sectionId)!
-  const items = section.items.filter((i) => tags.every((t) => i.tags.includes(t)))
+  const sectionId = MENU.some((item) => item.id === params.get('section')) ? params.get('section')! : MENU[0].id
+  const tags = (params.get('tags')?.split(',').filter((tag): tag is MenuTag => MENU_TAGS.includes(tag as MenuTag)) ?? []) as MenuTag[]
+  const section = MENU.find((item) => item.id === sectionId)!
+  const items = section.items.filter((item) => tags.every((tag) => item.tags.includes(tag)))
   const { listRef, photo, showHint, onPointerEnter, onFocus } = useStickyMenuPhoto(items, section.photo)
 
   const set = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params)
-    for (const [k, v] of Object.entries(patch)) v ? next.set(k, v) : next.delete(k)
+    for (const [key, value] of Object.entries(patch)) value ? next.set(key, value) : next.delete(key)
     setParams(next, { replace: true, preventScrollReset: true })
   }
-  const toggleTag = (t: MenuTag) => {
-    const next = tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]
+  const toggleTag = (tag: MenuTag) => {
+    const next = tags.includes(tag) ? tags.filter((value) => value !== tag) : [...tags, tag]
     set({ tags: next.length ? next.join(',') : null })
   }
 
@@ -48,7 +48,7 @@ export function Home() {
 
   return (
     <>
-      <PageHero photo="hero" eyebrow={HOME.eyebrow} icon={CalendarDays} title={HOME.title.map((l, i) => (<span key={l} className="block">{l}{i < HOME.title.length - 1 && ' '}</span>))} size="lg">
+      <PageHero photo="hero" eyebrow={HOME.eyebrow} icon={CalendarDays} title={HOME.title.map((line, index) => (<span key={line} className="block">{line}{index < HOME.title.length - 1 && ' '}</span>))} size="lg">
         <p>{HOME.intro}</p>
       </PageHero>
 
@@ -62,11 +62,11 @@ export function Home() {
           </Reveal>
 
           <div className="mt-8 lg:mt-10">
-            <Tabs idBase="menu" label="Menu sections" tabs={MENU.map((m) => ({ id: m.id, label: m.label }))} value={sectionId} onChange={(id) => set({ section: id })} />
-            <div role="group" aria-label="Dietary filters" className="mt-6 flex flex-wrap gap-2">
-              {MENU_TAGS.map((t) => (
-                <Chip key={t} active={tags.includes(t)} onClick={() => toggleTag(t)}>
-                  {t}
+            <Tabs idBase="menu" label="Service types" tabs={MENU.map((item) => ({ id: item.id, label: item.label }))} value={sectionId} onChange={(id) => set({ section: id })} />
+            <div role="group" aria-label="Service filters" className="mt-6 flex flex-wrap gap-2">
+              {MENU_TAGS.map((tag) => (
+                <Chip key={tag} active={tags.includes(tag)} onClick={() => toggleTag(tag)}>
+                  {tag}
                 </Chip>
               ))}
             </div>
@@ -78,38 +78,37 @@ export function Home() {
                 </div>
               </div>
               <div>
-                <Eyebrow icon={GlassWater}>{section.label}</Eyebrow>
-                <p className="mt-4 max-w-xl text-[1.2rem] text-muted">{section.intro}</p>
+                <Eyebrow icon={Scissors}>{section.label}</Eyebrow>
                 <AnimatePresence mode="wait">
                   <motion.ul ref={listRef} key={sectionId + tags.join()} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-8">
-                    {items.map((i) => (
-                      <MenuRow key={i.name} item={i} onPointerEnter={onPointerEnter} onFocusExplore={onFocus} />
+                    {items.map((item) => (
+                      <MenuRow key={item.name} item={item} onPointerEnter={onPointerEnter} onFocusExplore={onFocus} />
                     ))}
                   </motion.ul>
                 </AnimatePresence>
                 {items.length === 0 && (
                   <EmptyState
-                    icon={GlassWater}
-                    title="Nothing in this section"
+                    icon={Scissors}
+                    title="No matching services"
                     action={
                       <Button variant="outline" onClick={() => set({ tags: null })}>
-                        Clear dietary filters
+                        Clear filters
                       </Button>
                     }
                   >
-                    No {section.label.toLowerCase()} are {tags.join(' and ').toLowerCase()}. Ask the bar; we can usually adapt a drink.
+                    No services in this type match the selected filters.
                   </EmptyState>
                 )}
-                <p className="mt-10 text-[15px] text-muted">Tell us about allergies when you order. A discretionary 12.5% service charge is added to tables.</p>
+                <p className="mt-10 text-[15px] text-muted">Service times are estimates and may vary depending on hair length, thickness and the style selected.</p>
               </div>
             </div>
           </div>
 
           {/* Original Events listing retained as comments for later restoration:
           <div className="mt-8 lg:mt-10">
-            {EVENTS.slice(0, 4).map((e, i) => (
-              <Reveal key={e.slug} delay={0.05 * i}>
-                <EventRow event={e} onBook={setBooking} />
+            {EVENTS.slice(0, 4).map((event, index) => (
+              <Reveal key={event.slug} delay={0.05 * index}>
+                <EventRow event={event} onBook={setBooking} />
               </Reveal>
             ))}
           </div>
@@ -123,8 +122,8 @@ export function Home() {
             <SectionHeading id="spaces-title" eyebrow={HOME.spacesEyebrow} icon={Sparkles} title={HOME.spacesTitle} align="center" />
           </Reveal>
           <div className="mt-16 flex flex-col gap-24 lg:mt-20 lg:gap-32">
-            {SPACES.slice(0, 2).map((s, i) => (
-              <SpaceFeature key={s.slug} space={s} flip={i % 2 === 1} />
+            {SPACES.slice(0, 2).map((space, index) => (
+              <SpaceFeature key={space.slug} space={space} flip={index % 2 === 1} />
             ))}
           </div>
         </div>

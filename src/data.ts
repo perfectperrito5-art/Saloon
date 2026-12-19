@@ -322,16 +322,12 @@ export const PACKAGES = [
 // Service photo keys currently reuse template assets; replace these mappings
 // with salon-specific photography before publishing the catalogue.
 
-export type MenuTag = 'Popular' | 'Recommended' | 'Protective Style' | 'Trending'
-export const MENU_TAGS: MenuTag[] = ['Popular', 'Recommended', 'Protective Style', 'Trending']
-
 export type MenuItem = {
   name: string
   photo: PhotoKey
   description: string
   duration: string
   price: number | null
-  tags: MenuTag[]
 }
 export type MenuSection = { id: string; label: string; photo: PhotoKey; items: MenuItem[] }
 
@@ -341,15 +337,15 @@ export const MENU: MenuSection[] = [
     label: 'Styling & Cuts',
     photo: 'hero',
     items: [
-      { name: 'Blow Dry', photo: 'hero', description: 'Hair washed, dried and styled for a smooth, polished finish.', duration: '45–60 min', price: null, tags: [] },
-      { name: 'Silk Press', photo: 'backbar', description: 'Natural hair straightened using heat techniques for a sleek, silky finish.', duration: '1.5–2 hrs', price: null, tags: ['Popular'] },
-      { name: 'Flat Iron Styling', photo: 'velvetRoom', description: 'Hair straightened and finished with a flat iron for a smooth look.', duration: '45–60 min', price: null, tags: [] },
-      { name: 'Curls & Waves', photo: 'shiningSparkle', description: 'Hair styled into defined curls or soft waves.', duration: '45–90 min', price: null, tags: ['Trending'] },
-      { name: 'Updo Styling', photo: 'ballroom', description: 'Hair arranged into an elegant pinned or elevated hairstyle.', duration: '1–1.5 hrs', price: null, tags: ['Recommended'] },
-      { name: "Women's Haircut", photo: 'vinyl', description: 'Hair cut and shaped to achieve the desired style.', duration: '30–60 min', price: null, tags: [] },
-      { name: 'Hair Trim', photo: 'jazz', description: 'Ends trimmed to maintain hair shape and remove split ends.', duration: '15–30 min', price: null, tags: [] },
-      { name: 'Fringe/Bangs', photo: 'coupe', description: 'Front sections cut and shaped into a fringe.', duration: '15–20 min', price: null, tags: [] },
-      { name: 'Layered Cut', photo: 'velvetRoom', description: 'Hair cut into different lengths to create layers, movement and volume.', duration: '45–60 min', price: null, tags: ['Recommended'] },
+      { name: 'Blow Dry', photo: 'hero', description: 'Hair washed, dried and styled for a smooth, polished finish.', duration: '45–60 min', price: null },
+      { name: 'Silk Press', photo: 'backbar', description: 'Natural hair straightened using heat techniques for a sleek, silky finish.', duration: '1.5–2 hrs', price: null },
+      { name: 'Flat Iron Styling', photo: 'velvetRoom', description: 'Hair straightened and finished with a flat iron for a smooth look.', duration: '45–60 min', price: null },
+      { name: 'Curls & Waves', photo: 'shiningSparkle', description: 'Hair styled into defined curls or soft waves.', duration: '45–90 min', price: null },
+      { name: 'Updo Styling', photo: 'ballroom', description: 'Hair arranged into an elegant pinned or elevated hairstyle.', duration: '1–1.5 hrs', price: null },
+      { name: "Women's Haircut", photo: 'vinyl', description: 'Hair cut and shaped to achieve the desired style.', duration: '30–60 min', price: null },
+      { name: 'Hair Trim', photo: 'jazz', description: 'Ends trimmed to maintain hair shape and remove split ends.', duration: '15–30 min', price: null },
+      { name: 'Fringe/Bangs', photo: 'coupe', description: 'Front sections cut and shaped into a fringe.', duration: '15–20 min', price: null },
+      { name: 'Layered Cut', photo: 'velvetRoom', description: 'Hair cut into different lengths to create layers, movement and volume.', duration: '45–60 min', price: null },
     ],
   },
   {
@@ -357,11 +353,11 @@ export const MENU: MenuSection[] = [
     label: 'Braiding',
     photo: 'disco',
     items: [
-      { name: 'Knotless Braids', photo: 'disco', description: 'Lightweight individual braids created using a feed-in technique for a natural-looking finish.', duration: '3–6 hrs', price: null, tags: ['Popular', 'Protective Style'] },
-      { name: 'Box Braids', photo: 'vinyl', description: 'Classic individual three-strand braids sectioned into square-shaped parts.', duration: '3–6 hrs', price: null, tags: ['Protective Style'] },
-      { name: 'Cornrows', photo: 'jazz', description: 'Hair braided close to the scalp in straight or patterned rows.', duration: '1–3 hrs', price: null, tags: ['Protective Style'] },
-      { name: 'Ghana Braids', photo: 'shiningSparkle', description: 'Raised feed-in cornrows designed to create fuller, defined patterns.', duration: '1.5–3 hrs', price: null, tags: ['Popular', 'Protective Style'] },
-      { name: 'Feed-in Braids', photo: 'disco', description: 'Braids created by gradually adding hair extensions for a natural-looking hairline.', duration: '1–3 hrs', price: null, tags: ['Protective Style'] },
+      { name: 'Knotless Braids', photo: 'disco', description: 'Lightweight individual braids created using a feed-in technique for a natural-looking finish.', duration: '3–6 hrs', price: null },
+      { name: 'Box Braids', photo: 'vinyl', description: 'Classic individual three-strand braids sectioned into square-shaped parts.', duration: '3–6 hrs', price: null },
+      { name: 'Cornrows', photo: 'jazz', description: 'Hair braided close to the scalp in straight or patterned rows.', duration: '1–3 hrs', price: null },
+      { name: 'Ghana Braids', photo: 'shiningSparkle', description: 'Raised feed-in cornrows designed to create fuller, defined patterns.', duration: '1.5–3 hrs', price: null },
+      { name: 'Feed-in Braids', photo: 'disco', description: 'Braids created by gradually adding hair extensions for a natural-looking hairline.', duration: '1–3 hrs', price: null },
     ],
   },
   {
@@ -369,10 +365,10 @@ export const MENU: MenuSection[] = [
     label: 'Natural Hair',
     photo: 'garden',
     items: [
-      { name: 'Wash & Go', photo: 'garden', description: 'Natural curls cleansed, conditioned and styled to enhance their natural definition.', duration: '45–90 min', price: null, tags: [] },
-      { name: 'Twist Out', photo: 'candles', description: 'Hair twisted into sections and released to create defined curls and texture.', duration: '1–2 hrs', price: null, tags: ['Popular'] },
-      { name: 'Afro Styling', photo: 'velvetRoom', description: 'Natural hair shaped and styled to achieve a defined, voluminous afro.', duration: '30–60 min', price: null, tags: [] },
-      { name: 'Two-Strand Twists', photo: 'garden', description: 'Natural hair divided into sections and twisted in pairs for a neat protective style.', duration: '1–2 hrs', price: null, tags: ['Protective Style'] },
+      { name: 'Wash & Go', photo: 'garden', description: 'Natural curls cleansed, conditioned and styled to enhance their natural definition.', duration: '45–90 min', price: null },
+      { name: 'Twist Out', photo: 'candles', description: 'Hair twisted into sections and released to create defined curls and texture.', duration: '1–2 hrs', price: null },
+      { name: 'Afro Styling', photo: 'velvetRoom', description: 'Natural hair shaped and styled to achieve a defined, voluminous afro.', duration: '30–60 min', price: null },
+      { name: 'Two-Strand Twists', photo: 'garden', description: 'Natural hair divided into sections and twisted in pairs for a neat protective style.', duration: '1–2 hrs', price: null },
     ],
   },
   {
@@ -380,10 +376,10 @@ export const MENU: MenuSection[] = [
     label: 'Treatments',
     photo: 'candles',
     items: [
-      { name: 'Deep Conditioning', photo: 'candles', description: 'Intensive conditioning treatment to improve hair softness and manageability.', duration: '30–45 min', price: null, tags: ['Recommended'] },
-      { name: 'Protein Treatment', photo: 'whisky', description: 'Treatment designed to strengthen hair and improve its resilience.', duration: '30–45 min', price: null, tags: [] },
-      { name: 'Scalp Treatment', photo: 'backbar', description: 'Targeted scalp care to cleanse and refresh the scalp.', duration: '30–45 min', price: null, tags: [] },
-      { name: 'Hair Repair Treatment', photo: 'ballroom', description: 'Restorative treatment for dry, damaged or weakened hair.', duration: '45–60 min', price: null, tags: ['Recommended'] },
+      { name: 'Deep Conditioning', photo: 'candles', description: 'Intensive conditioning treatment to improve hair softness and manageability.', duration: '30–45 min', price: null },
+      { name: 'Protein Treatment', photo: 'whisky', description: 'Treatment designed to strengthen hair and improve its resilience.', duration: '30–45 min', price: null },
+      { name: 'Scalp Treatment', photo: 'backbar', description: 'Targeted scalp care to cleanse and refresh the scalp.', duration: '30–45 min', price: null },
+      { name: 'Hair Repair Treatment', photo: 'ballroom', description: 'Restorative treatment for dry, damaged or weakened hair.', duration: '45–60 min', price: null },
     ],
   },
   {
@@ -391,14 +387,14 @@ export const MENU: MenuSection[] = [
     label: 'Extensions & Colour',
     photo: 'ballroom',
     items: [
-      { name: 'Weave Installation', photo: 'ballroom', description: 'Hair extensions installed using a suitable weaving technique.', duration: '2–4 hrs', price: null, tags: [] },
-      { name: 'Wig Installation', photo: 'velvetRoom', description: 'Wig fitted, secured and styled for a natural-looking finish.', duration: '1–2 hrs', price: null, tags: ['Popular'] },
-      { name: 'Hair Extensions', photo: 'shiningSparkle', description: 'Extensions added to enhance hair length, volume or fullness.', duration: '1–3 hrs', price: null, tags: [] },
-      { name: 'Weave Maintenance', photo: 'backbar', description: 'Maintenance and adjustment of an existing weave installation.', duration: '1–2 hrs', price: null, tags: [] },
-      { name: 'Full Hair Colour', photo: 'champagne', description: 'Hair coloured throughout to achieve a new or refreshed shade.', duration: '1.5–2.5 hrs', price: null, tags: [] },
-      { name: 'Highlights', photo: 'shiningSparkle', description: 'Selected sections of hair lightened to create dimension and contrast.', duration: '2–3 hrs', price: null, tags: ['Trending'] },
-      { name: 'Balayage', photo: 'disco', description: 'Hand-painted colour technique that creates a soft, graduated effect.', duration: '2–4 hrs', price: null, tags: ['Recommended'] },
-      { name: 'Root Touch-up', photo: 'coupe', description: 'Regrowth recoloured to match or refresh the existing hair colour.', duration: '45–90 min', price: null, tags: [] },
+      { name: 'Weave Installation', photo: 'ballroom', description: 'Hair extensions installed using a suitable weaving technique.', duration: '2–4 hrs', price: null },
+      { name: 'Wig Installation', photo: 'velvetRoom', description: 'Wig fitted, secured and styled for a natural-looking finish.', duration: '1–2 hrs', price: null },
+      { name: 'Hair Extensions', photo: 'shiningSparkle', description: 'Extensions added to enhance hair length, volume or fullness.', duration: '1–3 hrs', price: null },
+      { name: 'Weave Maintenance', photo: 'backbar', description: 'Maintenance and adjustment of an existing weave installation.', duration: '1–2 hrs', price: null },
+      { name: 'Full Hair Colour', photo: 'champagne', description: 'Hair coloured throughout to achieve a new or refreshed shade.', duration: '1.5–2.5 hrs', price: null },
+      { name: 'Highlights', photo: 'shiningSparkle', description: 'Selected sections of hair lightened to create dimension and contrast.', duration: '2–3 hrs', price: null },
+      { name: 'Balayage', photo: 'disco', description: 'Hand-painted colour technique that creates a soft, graduated effect.', duration: '2–4 hrs', price: null },
+      { name: 'Root Touch-up', photo: 'coupe', description: 'Regrowth recoloured to match or refresh the existing hair colour.', duration: '45–90 min', price: null },
     ],
   },
 ]

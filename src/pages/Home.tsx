@@ -2,7 +2,9 @@ import { CalendarDays, Scissors, Music2, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSearchParams } from 'react-router'
 
-import { ButtonLink } from '../components/Button'
+import { Chip } from '../components/Badge'
+import { Button, ButtonLink } from '../components/Button'
+import { EmptyState } from '../components/EmptyState'
 import { StickyServicePhoto } from '../components/StickyServicePhoto'
 import { PageHero } from '../components/PageHero'
 import { ReservationBand } from '../components/ReservationBand'
@@ -10,7 +12,7 @@ import { Reveal } from '../components/Reveal'
 import { SpaceFeature } from '../components/SpaceFeature'
 import { Tabs, tabPanelProps } from '../components/Tabs'
 import { Eyebrow, SectionHeading } from '../components/Typography'
-import { HOME, MENU, SPACES } from '../data'
+import { HOME, MENU, MENU_TAGS, SPACES, type MenuTag } from '../data'
 import { useStickyMenuPhoto } from '../lib/useStickyMenuPhoto'
 import { MenuRow } from './Menu'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -26,8 +28,9 @@ export function Home() {
 
   const [params, setParams] = useSearchParams()
   const sectionId = MENU.some((item) => item.id === params.get('section')) ? params.get('section')! : MENU[0].id
+  const tags = (params.get('tags')?.split(',').filter((tag): tag is MenuTag => MENU_TAGS.includes(tag as MenuTag)) ?? []) as MenuTag[]
   const section = MENU.find((item) => item.id === sectionId)!
-  const items = section.items
+  const items = section.items.filter((item) => tags.every((tag) => item.tags.includes(tag)))
   const { listRef, photo, showHint, onPointerEnter, onFocus } = useStickyMenuPhoto(items, section.photo)
 
   const set = (patch: Record<string, string | null>) => {
@@ -35,6 +38,11 @@ export function Home() {
     for (const [key, value] of Object.entries(patch)) value ? next.set(key, value) : next.delete(key)
     setParams(next, { replace: true, preventScrollReset: true })
   }
+  const toggleTag = (tag: MenuTag) => {
+    const next = tags.includes(tag) ? tags.filter((value) => value !== tag) : [...tags, tag]
+    set({ tags: next.length ? next.join(',') : null })
+  }
+
   // Legacy Events state retained for possible restoration:
   // const [booking, setBooking] = useState<VenueEvent | null>(null)
 
@@ -55,6 +63,14 @@ export function Home() {
 
           <div className="mt-8 lg:mt-10">
             <Tabs idBase="menu" label="Service types" tabs={MENU.map((item) => ({ id: item.id, label: item.label }))} value={sectionId} onChange={(id) => set({ section: id })} />
+            <div role="group" aria-label="Service filters" className="mt-6 flex flex-wrap gap-2">
+              {MENU_TAGS.map((tag) => (
+                <Chip key={tag} active={tags.includes(tag)} onClick={() => toggleTag(tag)}>
+                  {tag}
+                </Chip>
+              ))}
+            </div>
+
             <div {...tabPanelProps('menu', sectionId)} className="mt-12 grid gap-14 focus-visible:outline-offset-8 lg:grid-cols-[24rem_1fr] lg:gap-20">
               <div className="hidden lg:block">
                 <div className="sticky top-28">
@@ -64,12 +80,25 @@ export function Home() {
               <div>
                 <Eyebrow icon={Scissors}>{section.label}</Eyebrow>
                 <AnimatePresence mode="wait">
-                  <motion.ul ref={listRef} key={sectionId} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-8">
+                  <motion.ul ref={listRef} key={sectionId + tags.join()} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} className="mt-8">
                     {items.map((item) => (
                       <MenuRow key={item.name} item={item} onPointerEnter={onPointerEnter} onFocusExplore={onFocus} />
                     ))}
                   </motion.ul>
                 </AnimatePresence>
+                {items.length === 0 && (
+                  <EmptyState
+                    icon={Scissors}
+                    title="No matching services"
+                    action={
+                      <Button variant="outline" onClick={() => set({ tags: null })}>
+                        Clear filters
+                      </Button>
+                    }
+                  >
+                    No services in this type match the selected filters.
+                  </EmptyState>
+                )}
                 <p className="mt-10 text-[15px] text-muted">Service times are estimates and may vary depending on hair length, thickness and the style selected.</p>
               </div>
             </div>

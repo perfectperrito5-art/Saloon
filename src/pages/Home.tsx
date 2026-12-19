@@ -1,18 +1,18 @@
-import { CalendarDays, Scissors, Music2, Sparkles } from 'lucide-react'
+import { CalendarDays, MessageCircle, Scissors, Music2, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSearchParams } from 'react-router'
 
+import { Accordion } from '../components/Accordion'
 import { Chip } from '../components/Badge'
 import { Button, ButtonLink } from '../components/Button'
 import { EmptyState } from '../components/EmptyState'
 import { StickyServicePhoto } from '../components/StickyServicePhoto'
 import { PageHero } from '../components/PageHero'
-import { ReservationBand } from '../components/ReservationBand'
 import { Reveal } from '../components/Reveal'
 import { SpaceFeature } from '../components/SpaceFeature'
 import { Tabs, tabPanelProps } from '../components/Tabs'
 import { Eyebrow, SectionHeading } from '../components/Typography'
-import { CATEGORIES, HOME, SERVICES, SPACES, type MenuTag } from '../data'
+import { ABOUT, CATEGORIES, FAQ, HOME, SERVICES, SPACES, type MenuTag } from '../data'
 import { useStickyMenuPhoto } from '../lib/useStickyMenuPhoto'
 import { MenuRow } from './Menu'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -138,7 +138,16 @@ export function Home() {
         </div>
       </section>
 
-      <ReservationBand />
+      <section aria-labelledby="about-title" className="border-y border-line bg-[#faf8f5] py-16 lg:py-24">
+        <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+          <Reveal>
+            <SectionHeading id="about-title" eyebrow="Questions" icon={MessageCircle} title={ABOUT.heading} intro={ABOUT.body} size="md" />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <Accordion items={FAQ} defaultOpen={0} />
+          </Reveal>
+        </div>
+      </section>
       {/* Original Events dialog retained for possible restoration:
       <TicketDialog event={booking} onClose={() => setBooking(null)} />
       */}

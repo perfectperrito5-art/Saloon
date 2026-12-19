@@ -555,6 +555,20 @@ export const GETTING_HERE = [
   { label: 'Bikes', text: 'Racks outside the garden gate.' },
 ]
 
+
+export const HOME_FAQ = [
+  { q: 'What hair services does PERFECT offer?', a: 'not yet answered' },
+  { q: 'How do I book an appointment?', a: 'not yet answered' },
+  { q: 'Do I need to book before visiting?', a: 'not yet answered' },
+  { q: 'Can I come with my own hairstyle inspiration?', a: 'not yet answered' },
+  { q: 'Can I change or cancel my appointment?', a: 'not yet answered' },
+]
+
+export const HOME_QUESTIONS = {
+  eyebrow: 'Questions, answered',
+  heading: 'Everything you need to know before your visit.',
+}
+
 export const ABOUT = {
   heading: 'A lounge for every kind of evening',
   body: 'Velvet Hour opened in an old boathouse on Lantern Row. We pour classic and seasonal cocktails, host live music most nights and keep the lights low until late.',

@@ -105,7 +105,7 @@ export function Home() {
                       </Button>
                     }
                   >
-                    No services are listed in this category yet.
+                    {selectedSubCategoryId ? 'No services are listed in this sub-category yet.' : 'No services are listed in this category yet.'}
                   </EmptyState>
                 )}
                 <p className="mt-10 text-[15px] text-muted">Service times are estimates and may vary depending on hair length, thickness and the style selected.</p>

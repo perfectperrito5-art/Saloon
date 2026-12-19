@@ -403,6 +403,104 @@ export const MENU: MenuSection[] = [
   },
 ]
 
+// Main salon categories, their sub-categories, and the individual services.
+// A service may belong to more than one sub-category within its main category.
+export type SubCategory = {
+  id: string
+  label: string
+}
+
+export type MainCategory = {
+  id: string
+  label: string
+  photo: PhotoKey
+  subCategories: SubCategory[]
+}
+
+export type ServiceItem = {
+  id: string
+  name: string
+  categoryId: string
+  subCategoryIds: string[]
+  photo: PhotoKey
+  description: string
+  duration: string
+  price: number | null
+}
+
+export const CATEGORIES: MainCategory[] = [
+  {
+    id: 'hair',
+    label: 'Hair',
+    photo: 'hero',
+    subCategories: [
+      { id: 'styling-cuts', label: 'Styling & Cuts' },
+      { id: 'braiding', label: 'Braiding' },
+      { id: 'natural-hair', label: 'Natural Hair' },
+      { id: 'treatments', label: 'Treatments' },
+      { id: 'extensions-colour', label: 'Extensions & Colour' },
+    ],
+  },
+  {
+    id: 'makeup',
+    label: 'Makeup',
+    photo: 'shiningSparkle',
+    subCategories: [
+      { id: 'soft-glam', label: 'Soft & Everyday Glam' },
+      { id: 'full-glam', label: 'Full & Event Glam' },
+      { id: 'bridal', label: 'Bridal' },
+      { id: 'brows-lashes', label: 'Brows & Lashes' },
+    ],
+  },
+  {
+    id: 'nails',
+    label: 'Nails & Spa',
+    photo: 'champagne',
+    subCategories: [
+      { id: 'manicure', label: 'Manicure & Gel' },
+      { id: 'extensions', label: 'Acrylic & Builder Gel' },
+      { id: 'pedicure', label: 'Pedicure' },
+    ],
+  },
+]
+
+// Keep the existing service catalogue as the source for Hair's current entries.
+// These links allow a service to appear in multiple sub-categories without
+// duplicating its service record.
+const HAIR_SERVICE_SUBCATEGORIES: Record<string, string[]> = {
+  'Silk Press': ['styling-cuts', 'natural-hair'],
+  'Knotless Braids': ['braiding', 'natural-hair', 'extensions-colour'],
+  'Wig Installation': ['extensions-colour', 'styling-cuts'],
+}
+
+const serviceId = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+export const SERVICES: ServiceItem[] = [
+  ...MENU.flatMap((section) =>
+    section.items.map((item) => ({
+      id: serviceId(item.name),
+      name: item.name,
+      categoryId: 'hair',
+      subCategoryIds: HAIR_SERVICE_SUBCATEGORIES[item.name] ?? [section.id],
+      photo: item.photo,
+      description: item.description,
+      duration: item.duration,
+      price: item.price,
+    })),
+  ),
+  {
+    id: 'bridal-full-face-glam',
+    name: 'Bridal Full Face Glam',
+    categoryId: 'makeup',
+    subCategoryIds: ['bridal', 'full-glam'],
+    photo: 'ballroom',
+    description: 'Long-wear, photo-ready wedding makeup application including luxury lashes.',
+    duration: '1.5–2 hrs',
+    price: null,
+  },
+]
+
 // Gallery.
 
 export type GalleryCategory = 'Bar' | 'Events' | 'Spaces' | 'Drinks'

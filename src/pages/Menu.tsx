@@ -13,7 +13,6 @@ import { Eyebrow } from '../components/Typography'
 import { CATEGORIES, MENU_PAGE, SERVICES, type MenuTag } from '../data'
 import { useStickyMenuPhoto } from '../lib/useStickyMenuPhoto'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
-import { MenuRow } from './Menu'
 
 export function MenuPage() {
   useDocumentTitle('Services')
